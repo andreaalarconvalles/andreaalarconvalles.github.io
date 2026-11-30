@@ -123,6 +123,45 @@
   .steps li { margin-bottom: 10px; padding-left: 6px; }
   .steps li::marker { font-weight: 600; color: var(--muted); font-size: .9em; }
 
+
+  /* ---------- scroll story (hero) ---------- */
+  .scrolly { height: 330vh; position: relative; }
+  .scrolly .stick { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px);
+                    display: flex; flex-direction: column; padding: 6vh 0 3vh; }
+  .scrolly h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; margin: 0; max-width: 15em; }
+  .scrolly .stage { flex: 1; min-height: 0; position: relative; margin-top: 2vh; }
+  .scrolly svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .scrolly .caps { position: relative; height: 3.4em; font-size: 1.15rem; }
+  .scrolly .caps p { position: absolute; inset: 0 auto auto 0; margin: 0; color: var(--muted); opacity: 0; transition: none; }
+  .scrolly .caps p b { color: var(--ink); font-weight: 600; }
+  .scrolly .hint { position: absolute; right: 0; bottom: 0; font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .scrolly .hint i { width: 1px; height: 28px; background: linear-gradient(var(--muted), transparent); display: inline-block; }
+  .st-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .st-sheet rect.pg { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
+  .st-sheet path { stroke: #C9CDD4; stroke-width: 1; }
+  .st-sheet rect.hl { fill: #F2D58A; }
+  .st-sheet circle { fill: #C0392B; }
+  .st-node rect.box { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+  .st-node.done rect.box { stroke: var(--pass); }
+  .st-node.ai rect.box { stroke-dasharray: 0; }
+  .st-node .ic { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .st-node text { font-family: var(--sans); fill: var(--ink); }
+  .st-node text.sys { font-size: 15px; fill: var(--muted); }
+  .st-node text.act { font-size: 19px; font-weight: 500; }
+  .st-tick circle { fill: var(--pass); } .st-tick path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .st-wire { stroke: #C9CDD4; stroke-width: 1.5; }
+  .st-wire.on { stroke: var(--pass); }
+  .rest { padding: 40px 0 120px; max-width: 860px; }
+  .rest p.lede { font-size: 1.22rem; line-height: 1.65; color: var(--muted); max-width: 36em; margin: 0 0 40px; }
+  @media (max-width: 640px) {
+    .scrolly { height: 300vh; }
+    .scrolly .caps { font-size: 1rem; height: 4.4em; }
+    .rest { padding: 24px 0 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scrolly { height: auto; } .scrolly .stick { position: static; height: auto; } .scrolly .stage { height: 52vh; } .scrolly .hint { display: none; }
+  }
+
   /* ---------- contact ---------- */
   .contact { border-top: 1px solid var(--line); padding: 96px 0 120px; display: grid; grid-template-columns: 270px 1fr; gap: 64px; }
   .contact h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); letter-spacing: -.025em; margin: 0; line-height: 1.15; }
@@ -172,17 +211,50 @@
 </div></header>
 
 <div class="wrap">
-  <section class="hero" aria-labelledby="hero-title">
-    <div>
-      <h1 id="hero-title">I'm a financial analyst who helps teams automate their tasks and win back crucial time at month&#8209;end.</h1>
+  <section class="scrolly" aria-labelledby="hero-title">
+    <div class="stick">
+      <h1 id="hero-title">Automate your tasks and win back crucial time at month&#8209;end.</h1>
+      <div class="stage"><svg viewBox="0 0 1000 470" role="img" aria-label="Before: piles of spreadsheets worked by hand. Now: a workflow reads the files, checks the rules, AI drafts the letter and a person reviews and sends it.">
+  <g id="stDeskPos"><g id="stDesk">
+    <path class="st-line" d="M600 330h330M630 330v110M900 330v110"/>
+    <circle class="st-line" cx="765" cy="190" r="30"/>
+    <path class="st-line" d="M705 330c2-55 25-90 60-90s58 35 60 90"/>
+    <path class="st-line" d="M752 196q13 -9 26 0"/><circle cx="753" cy="184" r="2.5" fill="var(--ink)"/><circle cx="777" cy="184" r="2.5" fill="var(--ink)"/>
+    <path class="st-line" d="M690 330l18-60h114l18 60" style="fill:#fff"/>
+    <g id="stClock"><circle class="st-line" cx="880" cy="70" r="28"/><path class="st-line" id="stHand" d="M880 70v-18"/><path class="st-line" d="M880 70h12"/></g>
+  </g>
+  </g><g id="stSheets"><g class="st-sheet" data-x="60" data-y="70" data-r="-12"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="150" data-y="20" data-r="8"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="235" data-y="105" data-r="-5"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/><circle cx="30" cy="-38" r="9"/><text x="30" y="-33" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">!</text></g><g class="st-sheet" data-x="95" data-y="210" data-r="15"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="320" data-y="40" data-r="-18"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="395" data-y="150" data-r="6"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/><circle cx="30" cy="-38" r="9"/><text x="30" y="-33" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">!</text></g><g class="st-sheet" data-x="40" data-y="330" data-r="-8"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="190" data-y="300" data-r="10"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="320" data-y="255" data-r="-14"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/><circle cx="30" cy="-38" r="9"/><text x="30" y="-33" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">!</text></g><g class="st-sheet" data-x="450" data-y="320" data-r="4"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="480" data-y="40" data-r="12"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g><g class="st-sheet" data-x="265" data-y="390" data-r="-3"><rect class="pg" x="-32" y="-40" width="64" height="80" rx="4"/><path d="M-24 -24h48M-24 -10h48M-24 4h48M-24 18h48M-8 -32v64M8 -32v64"/><rect class="hl" x="-7" y="-9" width="14" height="12"/></g></g>
+  <g id="stFlow"><path class="st-wire" data-i="0" fill="none"/><path class="st-wire" data-i="1" fill="none"/><path class="st-wire" data-i="2" fill="none"/><circle id="stDot" r="7" fill="var(--accent)" cx="0" cy="245.0"/><g class="st-node " data-i="0" transform="translate(20 170)"><rect class="box" width="180" height="150" rx="16"/>
+<g class="ic" transform="translate(20 20)"><rect x="0" y="0" width="30" height="34" rx="3"/><path d="M0 11h30M0 22h30M10 0v34M20 0v34"/></g>
+<text class="sys" x="20" y="86">Excel</text><text class="act" x="20" y="110">Reads every</text><text class="act" x="20" y="134">file</text>
+<g class="st-tick" transform="translate(150 28)"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g><g class="st-node " data-i="1" transform="translate(280 170)"><rect class="box" width="180" height="150" rx="16"/>
+<g class="ic" transform="translate(20 20)"><rect x="2" y="3" width="26" height="31" rx="3"/><path d="M10 0h10v6H10zM8 20l5 5 9-10"/></g>
+<text class="sys" x="20" y="86">Rules</text><text class="act" x="20" y="110">Checks the</text><text class="act" x="20" y="134">rules</text>
+<g class="st-tick" transform="translate(150 28)"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g><g class="st-node ai" data-i="2" transform="translate(540 170)"><rect class="box" width="180" height="150" rx="16" style="stroke:var(--ai)"/>
+<g class="ic" transform="translate(20 20)" style="stroke:var(--ai)"><path d="M15 2l3.5 9.5L28 15l-9.5 3.5L15 28l-3.5-9.5L2 15l9.5-3.5z"/></g>
+<text class="sys" x="20" y="86">AI</text><text class="act" x="20" y="110">Drafts the</text><text class="act" x="20" y="134">letter</text>
+<g class="st-tick" transform="translate(150 28)"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g><g class="st-node person" data-i="3" transform="translate(800 170)"><rect class="box" width="180" height="150" rx="16" style="stroke:var(--wait);stroke-dasharray:5 5"/>
+<g class="ic" transform="translate(20 20)"><circle cx="15" cy="9" r="7"/><path d="M2 34c1-9 6-13 13-13s12 4 13 13"/></g>
+<text class="sys" x="20" y="86">Analyst</text><text class="act" x="20" y="110">Reviews and</text><text class="act" x="20" y="134">sends</text>
+<g class="st-tick" transform="translate(150 28)"><circle r="12"/><path d="M-5 0l3.5 3.5L5.5-4"/></g></g></g>
+  <g id="stSent" transform="translate(800 358)"><rect width="180" height="44" rx="22" fill="var(--pass)"/><path d="M26 22l6 6 12-12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="29" font-family="var(--sans)" font-size="18" font-weight="600" fill="#fff">Sent</text></g>
+</svg></div>
+      <div class="caps" aria-hidden="true">
+        <p data-a="-1" data-b=".24"><b>40 letters a month.</b> 8 people, 2 weeks, by hand.</p>
+        <p data-a=".27" data-b=".52"><b>Now a workflow reads every file</b> and checks the rules.</p>
+        <p data-a=".55" data-b=".82"><b>AI drafts the letter.</b> A person reviews and sends it.</p>
+        <p data-a=".85" data-b="9"><b>Around 160 hours a month</b>, back to the team.</p>
+        <span class="hint">Scroll <i></i></span>
+      </div>
+    </div>
+  </section>
+  <section class="rest">
       <p class="lede">I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.</p>
       <div class="actions">
         <a class="btn primary" href="#projects">See the projects</a>
         <a class="btn ghost" href="mailto:alarconvalles.andrea@gmail.com">Get in touch</a>
       </div>
       <p class="proof"><b>350+ hours a month</b> of manual work removed by automations at Mercedes-Benz Financial Services.<span class="aside">Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.</span></p>
-    </div>
-
   </section>
 </div>
 
@@ -376,10 +448,76 @@
   }
 })();
 
+/* ---------- scroll story: progress 0→1 drives the drawing ---------- */
+(() => {
+  const sec = document.querySelector(".scrolly"); if (!sec) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const E = x => { x = C(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const R = (p, a, b) => C((p - a) / (b - a));
+  const svg = sec.querySelector("svg"), stage = sec.querySelector(".stage");
+  const sheets = [...sec.querySelectorAll(".st-sheet")], nodes = [...sec.querySelectorAll(".st-node")],
+        wires = [...sec.querySelectorAll(".st-wire")], caps = [...sec.querySelectorAll(".caps p")];
+  const deskPos = sec.querySelector("#stDeskPos"), desk = sec.querySelector("#stDesk"), dot = sec.querySelector("#stDot"),
+        sent = sec.querySelector("#stSent"), hand = sec.querySelector("#stHand"), hint = sec.querySelector(".hint");
+  const W = 180, H = 150, T0 = .56, STEP = .085;
+  const LAYOUT = {
+    wide: { vb: "0 0 1000 470", nodes: [[20,170],[280,170],[540,170],[800,170]], sent: [800,358], desk: "",
+            sheet: (x, y) => [x, y], wires: [[200,245,280,245],[460,245,540,245],[720,245,800,245]] },
+    tall: { vb: "0 0 520 520", nodes: [[40,40],[300,40],[40,290],[300,290]], sent: [300,462], desk: "translate(-330 200) scale(.85)",
+            sheet: (x, y) => [x * .95 + 10, y * .55 + 30],
+            wires: [[220,115,300,115],[390,190,390,240,130,240,130,290],[220,365,300,365]] },
+  };
+  let L, mode, lens = [];
+  function layout() {
+    const m = stage.clientWidth < 700 ? "tall" : "wide"; if (m === mode) return; mode = m; L = LAYOUT[m];
+    svg.setAttribute("viewBox", L.vb); if (L.desk) deskPos.setAttribute("transform", L.desk); else deskPos.removeAttribute("transform");
+    lens = wires.map((w, i) => {
+      const c = L.wires[i]; let d = `M${c[0]} ${c[1]}`; for (let k = 2; k < c.length; k += 2) d += `L${c[k]} ${c[k + 1]}`;
+      w.setAttribute("d", d); const len = w.getTotalLength(); w.style.strokeDasharray = len; return len;
+    });
+  }
+  function draw(p) {
+    const out = E(R(p, .18, .32));
+    desk.style.opacity = 1 - out; desk.style.transform = `translateX(${out * 60}px)`;
+    hand.setAttribute("transform", `rotate(${p * 1400} 880 70)`);
+    const fx = L.nodes[0][0] + W / 2, fy = L.nodes[0][1] + H / 2;
+    sheets.forEach((g, i) => {
+      const [x, y] = L.sheet(+g.dataset.x, +g.dataset.y), r = +g.dataset.r;
+      const k = E(R(p, .2 + i * .01, .36 + i * .01)), wob = Math.sin(p * 40 + i) * 4 * (1 - k);
+      g.setAttribute("transform", `translate(${x + (fx - x) * k} ${y + wob + (fy - y) * k}) rotate(${r * (1 - k)}) scale(${1 - .45 * k})`);
+      g.style.opacity = 1 - R(p, .4, .47);
+    });
+    nodes.forEach((n, i) => {
+      const a = E(R(p, .34 + i * .035, .44 + i * .035)), [x, y] = L.nodes[i];
+      n.style.opacity = a; n.setAttribute("transform", `translate(${x} ${y + (1 - a) * 18})`);
+      const done = p >= T0 + i * STEP + .05; n.classList.toggle("done", done); n.querySelector(".st-tick").style.opacity = done ? 1 : 0;
+    });
+    let dotOn = false;
+    wires.forEach((w, i) => {
+      const a0 = T0 + i * STEP + .05, k = R(p, a0, T0 + (i + 1) * STEP);
+      w.style.strokeDashoffset = lens[i] * (1 - k); w.classList.toggle("on", k > 0); w.style.opacity = R(p, .42, .5);
+      if (k > 0 && k < 1) { const pt = w.getPointAtLength(lens[i] * k); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y); dotOn = true; }
+    });
+    dot.style.opacity = dotOn ? 1 : 0;
+    const s = E(R(p, .86, .93)); sent.style.opacity = s; sent.setAttribute("transform", `translate(${L.sent[0]} ${L.sent[1] + (1 - s) * 14})`);
+    caps.forEach(c => { const a = +c.dataset.a, b = +c.dataset.b; c.style.opacity = C(Math.min((p - a) / .03, (b - p) / .03)); });
+    hint.style.opacity = 1 - R(p, .02, .08);
+  }
+  let ticking = false;
+  function update() {
+    ticking = false; layout();
+    const top = sec.getBoundingClientRect().top - 64, span = sec.offsetHeight - (innerHeight - 64);
+    draw(reduce ? 1 : C(-top / span));
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); update();
+})();
+
 /* ---------- language: EN / ES ---------- */
 (() => {
-  const ES = {"Projects": "Proyectos", "Contact": "Contacto", "I'm a financial analyst who helps teams automate their tasks and win back crucial time at month‑end.": "Soy analista financiera y ayudo a los equipos a automatizar sus tareas y recuperar tiempo clave en el cierre de mes.", "I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.": "Convierto tareas manuales y repetitivas en flujos que funcionan solos. Cuando algo no cuadra, la IA propone una solución y una persona la revisa y la aprueba cuando hace falta.", "See the projects": "Ver los proyectos", "Get in touch": "Contactar", "350+ hours a month": "Más de 350 horas al mes", "of manual work removed by automations at Mercedes-Benz Financial Services.": "de trabajo manual eliminadas con automatizaciones en Mercedes-Benz Financial Services.", "Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.": "Sí, básicamente automaticé mi propio trabajo a jornada completa como analista financiera, y ahora automatizar es mi trabajo.", "Is there a process your team does every month, always in the same way?": "¿Hay algún proceso que tu equipo haga cada mes, siempre de la misma forma?", "Then it can probably run by itself. I find those processes and look for the best way to improve or automate them. People always make the final decision when needed.": "Entonces probablemente pueda funcionar solo. Encuentro esos procesos y busco la mejor forma de mejorarlos o automatizarlos. Las personas siempre toman la decisión final cuando hace falta.", "Tell me about your processes": "Cuéntame tus procesos", "A process can be automated if:": "Un proceso se puede automatizar si:", "The steps are mostly the same every day, week or month": "Los pasos son casi siempre los mismos cada día, semana o mes", "People download files from a system and then work on them in Excel": "Se descargan archivos de un sistema y luego se trabajan en Excel", "Someone cross-checks, filters or adjusts figures between files, always following the same logic": "Alguien cruza, filtra o ajusta cifras entre archivos, siempre con la misma lógica", "What your team gets:": "Qué gana tu equipo:", "Hours back every month, when time matters most": "Horas recuperadas cada mes, justo cuando más importa el tiempo", "Every decision made by the flow or by AI is recorded and can be reverted": "Cada decisión del flujo o de la IA queda registrada y se puede revertir", "Exceptions are reviewed by a person when needed": "Las excepciones las revisa una persona cuando hace falta", "Fewer human errors": "Menos errores humanos", "Built for real month-end work. Each project has a short video of the before and after, from complex projects that involve several systems and analysis to simple day-to-day tasks.": "Hechos para el trabajo real de cierre de mes. Cada proyecto tiene un vídeo corto del antes y el después, desde proyectos complejos con varios sistemas y análisis hasta tareas sencillas del día a día.", "Interest and liquidity risk letters": "Cartas de riesgo de tipo de interés y liquidez", "In production": "En producción", "160 hours": "160 horas", "saved every month": "ahorradas cada mes", "Every month the team prepares a risk letter for each of the 40 companies in the group. Analysts opened dozens of spreadsheets, cross-checked numbers between files and wrote each letter with the results: 8 people, 2 weeks a month, working towards a deadline.": "Cada mes el equipo prepara una carta de riesgo para cada una de las 40 empresas del grupo. Los analistas abrían decenas de hojas de cálculo, cruzaban cifras entre archivos y redactaban cada carta con los resultados: 8 personas, 2 semanas al mes, con una fecha límite.", "Read every file": "Lee todos los archivos", "Check the analysts' rules": "Aplica las reglas de los analistas", "Look into what's off, propose a fix": "Investiga lo que no cuadra y propone una solución", "Write the letter": "Redacta la carta", "Attach it to the email": "La adjunta al email", "Analyst": "Analista", "Review and click Send": "Revisa y pulsa Enviar", "a person decides": "decide una persona", "AI drafts, a person reviews": "la IA redacta, una persona revisa", "The workflow reads the numbers from every Excel file involved, for every company.": "El flujo lee las cifras de todos los Excel implicados, para cada empresa.", "It checks them against the same rules the analysts work with.": "Las comprueba con las mismas reglas que usan los analistas.", "If anything is off, AI looks into the related files and emails for more information and sends a proposed solution to the analyst.": "Si algo no cuadra, la IA busca más información en los archivos y emails relacionados y envía una propuesta de solución al analista.", "AI writes the letter, which is converted to PDF and attached to the final email for the stakeholders.": "La IA redacta la carta, que se convierte a PDF y se adjunta al email final para los destinatarios.", "A person reviews that everything is correct and clicks Send.": "Una persona revisa que todo esté correcto y pulsa Enviar.", "Month-end controls dashboard": "Dashboard de controles de cierre de mes", "40 hours": "40 horas", "saved every month, 1 hour per entity": "ahorradas cada mes, 1 hora por entidad", "Four validation checks had to be run by hand for 40 entities every month, under deadline pressure.": "Cada mes había que hacer a mano cuatro controles de validación para 40 entidades, con la presión de la fecha límite.", "Folders": "Carpetas", "Monthly reports, 40 entities": "Informes mensuales, 40 entidades", "Combine and tag by entity": "Une y etiqueta por entidad", "Run 4 checks": "Ejecuta 4 controles", "Dashboard": "Dashboard", "Review exceptions by entity": "Revisión de excepciones por entidad", "Reports from every entity are combined automatically on one dashboard.": "Los informes de todas las entidades se unen automáticamente en un solo dashboard.", "The four checks run for every entity at once. If something is off, the dashboard shows it.": "Los cuatro controles se ejecutan a la vez para todas las entidades. Si algo no cuadra, el dashboard lo muestra.", "A filter for every entity lets you review the exceptions one by one.": "Un filtro por entidad permite revisar las excepciones una a una.", "SAP invoice processing and approvals": "Gestión y aprobación de facturas en SAP", "16 hours": "16 horas", "Every week, open invoices had to be exported from SAP, sorted by hand, compared with last week's list and chased with individual emails to each person responsible.": "Cada semana había que exportar de SAP las facturas pendientes, clasificarlas a mano, compararlas con la lista de la semana anterior y reclamarlas con emails individuales a cada responsable.", "Export weekly invoice report": "Exporta el informe semanal de facturas", "Business rules": "Reglas de negocio", "Sort into 6 categories": "Clasifica en 6 categorías", "Compare with last run": "Compara con la ejecución anterior", "Email drafts per owner": "Borradores de email por responsable", "Track follow-ups": "Seguimiento de reclamaciones", "A desktop flow opens SAP, runs the report and downloads the weekly export.": "Un flujo de escritorio abre SAP, ejecuta el informe y descarga la exportación semanal.", "Filters are applied to the downloaded Excel file, following the team's business rules.": "Se aplican filtros al Excel descargado, siguiendo las reglas de negocio del equipo.", "If an invoice was already sent, the flow detects it and sends a follow-up instead of a new email.": "Si una factura ya se había enviado, el flujo lo detecta y manda un recordatorio en lugar de un email nuevo.", "Status tracking shows which invoices are pending, chased or confirmed.": "El seguimiento muestra qué facturas están pendientes, reclamadas o confirmadas.", "Let's talk": "Hablemos", "I'm looking for roles in financial analysis where I can apply process improvement and automation, based in Madrid. I'm happy to run any of these flows live in an interview.": "Busco puestos de análisis financiero en Madrid donde pueda aplicar mejora de procesos y automatización. Puedo enseñar cualquiera de estos flujos en directo en una entrevista.", "Email me": "Escríbeme", "Demos use fictional data.": "Las demos usan datos ficticios."};
-  const ATTR = {"Main": "Principal", "Language": "Idioma", "Tools": "Herramientas", "Monthly risk letters: the problem and the solution, in 1 minute": "Cartas de riesgo mensuales: el problema y la solución, en minuto y medio", "Flow: risk letters": "Flujo: cartas de riesgo", "Month-end checks: the problem and the solution, in 1 minute": "Controles de cierre de mes: el problema y la solución, en 1 minuto", "Flow: controls dashboard": "Flujo: dashboard de controles", "Invoice follow-up: the problem and the solution, in 1 minute": "Seguimiento de facturas: el problema y la solución, en 1 minuto", "Flow: SAP invoices": "Flujo: facturas SAP"};
+  const ES = {"Projects": "Proyectos", "Contact": "Contacto", "I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.": "Convierto tareas manuales y repetitivas en flujos que funcionan solos. Cuando algo no cuadra, la IA propone una solución y una persona la revisa y la aprueba cuando hace falta.", "See the projects": "Ver los proyectos", "Get in touch": "Contactar", "350+ hours a month": "Más de 350 horas al mes", "of manual work removed by automations at Mercedes-Benz Financial Services.": "de trabajo manual eliminadas con automatizaciones en Mercedes-Benz Financial Services.", "Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.": "Sí, básicamente automaticé mi propio trabajo a jornada completa como analista financiera, y ahora automatizar es mi trabajo.", "Is there a process your team does every month, always in the same way?": "¿Hay algún proceso que tu equipo haga cada mes, siempre de la misma forma?", "Then it can probably run by itself. I find those processes and look for the best way to improve or automate them. People always make the final decision when needed.": "Entonces probablemente pueda funcionar solo. Encuentro esos procesos y busco la mejor forma de mejorarlos o automatizarlos. Las personas siempre toman la decisión final cuando hace falta.", "Tell me about your processes": "Cuéntame tus procesos", "A process can be automated if:": "Un proceso se puede automatizar si:", "The steps are mostly the same every day, week or month": "Los pasos son casi siempre los mismos cada día, semana o mes", "People download files from a system and then work on them in Excel": "Se descargan archivos de un sistema y luego se trabajan en Excel", "Someone cross-checks, filters or adjusts figures between files, always following the same logic": "Alguien cruza, filtra o ajusta cifras entre archivos, siempre con la misma lógica", "What your team gets:": "Qué gana tu equipo:", "Hours back every month, when time matters most": "Horas recuperadas cada mes, justo cuando más importa el tiempo", "Every decision made by the flow or by AI is recorded and can be reverted": "Cada decisión del flujo o de la IA queda registrada y se puede revertir", "Exceptions are reviewed by a person when needed": "Las excepciones las revisa una persona cuando hace falta", "Fewer human errors": "Menos errores humanos", "Built for real month-end work. Each project has a short video of the before and after, from complex projects that involve several systems and analysis to simple day-to-day tasks.": "Hechos para el trabajo real de cierre de mes. Cada proyecto tiene un vídeo corto del antes y el después, desde proyectos complejos con varios sistemas y análisis hasta tareas sencillas del día a día.", "Interest and liquidity risk letters": "Cartas de riesgo de tipo de interés y liquidez", "In production": "En producción", "160 hours": "160 horas", "saved every month": "ahorradas cada mes", "Every month the team prepares a risk letter for each of the 40 companies in the group. Analysts opened dozens of spreadsheets, cross-checked numbers between files and wrote each letter with the results: 8 people, 2 weeks a month, working towards a deadline.": "Cada mes el equipo prepara una carta de riesgo para cada una de las 40 empresas del grupo. Los analistas abrían decenas de hojas de cálculo, cruzaban cifras entre archivos y redactaban cada carta con los resultados: 8 personas, 2 semanas al mes, con una fecha límite.", "Read every file": "Lee todos los archivos", "Check the analysts' rules": "Aplica las reglas de los analistas", "Look into what's off, propose a fix": "Investiga lo que no cuadra y propone una solución", "Write the letter": "Redacta la carta", "Attach it to the email": "La adjunta al email", "Analyst": "Analista", "Review and click Send": "Revisa y pulsa Enviar", "a person decides": "decide una persona", "AI drafts, a person reviews": "la IA redacta, una persona revisa", "The workflow reads the numbers from every Excel file involved, for every company.": "El flujo lee las cifras de todos los Excel implicados, para cada empresa.", "It checks them against the same rules the analysts work with.": "Las comprueba con las mismas reglas que usan los analistas.", "If anything is off, AI looks into the related files and emails for more information and sends a proposed solution to the analyst.": "Si algo no cuadra, la IA busca más información en los archivos y emails relacionados y envía una propuesta de solución al analista.", "AI writes the letter, which is converted to PDF and attached to the final email for the stakeholders.": "La IA redacta la carta, que se convierte a PDF y se adjunta al email final para los destinatarios.", "A person reviews that everything is correct and clicks Send.": "Una persona revisa que todo esté correcto y pulsa Enviar.", "Month-end controls dashboard": "Dashboard de controles de cierre de mes", "40 hours": "40 horas", "saved every month, 1 hour per entity": "ahorradas cada mes, 1 hora por entidad", "Four validation checks had to be run by hand for 40 entities every month, under deadline pressure.": "Cada mes había que hacer a mano cuatro controles de validación para 40 entidades, con la presión de la fecha límite.", "Folders": "Carpetas", "Monthly reports, 40 entities": "Informes mensuales, 40 entidades", "Combine and tag by entity": "Une y etiqueta por entidad", "Run 4 checks": "Ejecuta 4 controles", "Dashboard": "Dashboard", "Review exceptions by entity": "Revisión de excepciones por entidad", "Reports from every entity are combined automatically on one dashboard.": "Los informes de todas las entidades se unen automáticamente en un solo dashboard.", "The four checks run for every entity at once. If something is off, the dashboard shows it.": "Los cuatro controles se ejecutan a la vez para todas las entidades. Si algo no cuadra, el dashboard lo muestra.", "A filter for every entity lets you review the exceptions one by one.": "Un filtro por entidad permite revisar las excepciones una a una.", "SAP invoice processing and approvals": "Gestión y aprobación de facturas en SAP", "16 hours": "16 horas", "Every week, open invoices had to be exported from SAP, sorted by hand, compared with last week's list and chased with individual emails to each person responsible.": "Cada semana había que exportar de SAP las facturas pendientes, clasificarlas a mano, compararlas con la lista de la semana anterior y reclamarlas con emails individuales a cada responsable.", "Export weekly invoice report": "Exporta el informe semanal de facturas", "Business rules": "Reglas de negocio", "Sort into 6 categories": "Clasifica en 6 categorías", "Compare with last run": "Compara con la ejecución anterior", "Email drafts per owner": "Borradores de email por responsable", "Track follow-ups": "Seguimiento de reclamaciones", "A desktop flow opens SAP, runs the report and downloads the weekly export.": "Un flujo de escritorio abre SAP, ejecuta el informe y descarga la exportación semanal.", "Filters are applied to the downloaded Excel file, following the team's business rules.": "Se aplican filtros al Excel descargado, siguiendo las reglas de negocio del equipo.", "If an invoice was already sent, the flow detects it and sends a follow-up instead of a new email.": "Si una factura ya se había enviado, el flujo lo detecta y manda un recordatorio en lugar de un email nuevo.", "Status tracking shows which invoices are pending, chased or confirmed.": "El seguimiento muestra qué facturas están pendientes, reclamadas o confirmadas.", "Let's talk": "Hablemos", "I'm looking for roles in financial analysis where I can apply process improvement and automation, based in Madrid. I'm happy to run any of these flows live in an interview.": "Busco puestos de análisis financiero en Madrid donde pueda aplicar mejora de procesos y automatización. Puedo enseñar cualquiera de estos flujos en directo en una entrevista.", "Email me": "Escríbeme", "Demos use fictional data.": "Las demos usan datos ficticios.", "Automate your tasks and win back crucial time at month‑end.": "Automatiza tus tareas y recupera tiempo clave en el cierre de mes.", "40 letters a month.": "40 cartas al mes.", "8 people, 2 weeks, by hand.": "8 personas, 2 semanas, a mano.", "Now a workflow reads every file": "Ahora un flujo lee cada archivo", "and checks the rules.": "y aplica las reglas.", "AI drafts the letter.": "La IA redacta la carta.", "A person reviews and sends it.": "Una persona la revisa y la envía.", "Around 160 hours a month": "Unas 160 horas al mes", ", back to the team.": ", libres para el equipo.", "Scroll": "Desliza", "Sent": "Enviado", "Rules": "Reglas", "AI": "IA", "Reads every": "Lee cada", "file": "archivo", "Checks the": "Aplica las", "rules": "reglas", "Drafts the": "Redacta la", "letter": "carta", "Reviews and": "Revisa y", "sends": "envía"};
+  const ATTR = {"Main": "Principal", "Language": "Idioma", "Tools": "Herramientas", "Monthly risk letters: the problem and the solution, in 1 minute": "Cartas de riesgo mensuales: el problema y la solución, en minuto y medio", "Flow: risk letters": "Flujo: cartas de riesgo", "Month-end checks: the problem and the solution, in 1 minute": "Controles de cierre de mes: el problema y la solución, en 1 minuto", "Flow: controls dashboard": "Flujo: dashboard de controles", "Invoice follow-up: the problem and the solution, in 1 minute": "Seguimiento de facturas: el problema y la solución, en 1 minuto", "Flow: SAP invoices": "Flujo: facturas SAP", "Before: piles of spreadsheets worked by hand. Now: a workflow reads the files, checks the rules, AI drafts the letter and a person reviews and sends it.": "Antes: montones de hojas de cálculo trabajadas a mano. Ahora: un flujo lee los archivos, aplica las reglas, la IA redacta la carta y una persona la revisa y la envía."};
   const ES_VIDEOS = true;    /* set to true once the Spanish videos (ilg_es.mp4 …) are uploaded */
   const META = { en: { title: document.title }, es: { title: "Andrea Alarcón – Automatización financiera" } };
   const texts = [];

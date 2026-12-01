@@ -121,23 +121,12 @@
   .steps li { margin-bottom: 10px; padding-left: 6px; }
   .steps li::marker { font-weight: 600; color: var(--muted); font-size: .9em; }
 
-  /* ---------- hero: workflow driven by scroll ---------- */
-  .scrolly { height: 260vh; position: relative; }
-  .scrolly .stick { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); display: flex; align-items: center; }
-  .hero-card { position: relative; width: 100%; max-width: calc((100svh - 64px - 48px) * 16 / 9); margin: 0 auto; aspect-ratio: 16 / 9;
-               border-radius: 22px; overflow: hidden; background: #F7F8FB; border: 1px solid var(--line); }
-  .hero-card svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; font-family: var(--sans); }
-  .hero-card svg .lbl { font-size: 18px; font-weight: 600; fill: #15171C; }
-  .hero-card svg .sub { font-size: 14px; font-weight: 400; fill: #6B7280; }
-  .hero-card h1 { position: relative; margin: 0; padding: 5.5% 6.5% 0; font-size: clamp(1.9rem, 3.7vw, 3.3rem); line-height: 1.06; letter-spacing: -.03em; max-width: 20em; }
-  @media (max-width: 760px) {
-    .scrolly { height: 200vh; }
-    .scrolly .stick { align-items: flex-start; padding-top: 28px; }
-    .hero-card { display: flex; flex-direction: column-reverse; aspect-ratio: auto; max-width: none; background: none; border: 0; border-radius: 0; overflow: visible; }
-    .hero-card svg { position: relative; inset: auto; height: auto; aspect-ratio: 1780 / 560; border-radius: 14px; border: 1px solid var(--line); background: #F7F8FB; }
-    .hero-card h1 { padding: 0 0 24px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .scrolly { height: auto; } .scrolly .stick { position: static; height: auto; padding: 32px 0 0; } }
+  /* ---------- hero: vertical workflow built by scrolling ---------- */
+  .hero { padding: 72px 0 8px; }
+  .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 56px; max-width: 15em; }
+  .vflow { max-width: 1000px; margin: 0 auto; }
+  .vflow svg { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--sans); }
+  @media (max-width: 640px) { .hero { padding: 40px 0 0; } .hero h1 { margin-bottom: 36px; } }
   .rest { padding: 40px 0 120px; max-width: 860px; }
   .rest p.lede { font-size: 1.22rem; line-height: 1.65; color: var(--muted); max-width: 36em; margin: 0 0 40px; }
   @media (max-width: 640px) {
@@ -193,13 +182,9 @@
 </div></header>
 
 <div class="wrap">
-  <section class="scrolly" aria-labelledby="hero-title">
-    <div class="stick">
-      <div class="hero-card">
-        <svg class="hf" viewBox="0 0 1920 1080" role="img" aria-label="An automated workflow runs step by step: a trigger starts it, data is read and checked, three branches run in parallel, and every step is completed without manual work."></svg>
-        <h1 id="hero-title">Automate your tasks and win back crucial time at month&#8209;end.</h1>
-      </div>
-    </div>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Automate your tasks and win back crucial time at month&#8209;end.</h1>
+    <div class="vflow"><svg role="img" aria-label="An automated workflow runs step by step: a trigger starts it, data is read and checked, three branches run in parallel, and every step is completed without manual work."></svg></div>
   </section>
   <section class="rest">
       <p class="lede">I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.</p>
@@ -401,167 +386,137 @@
   }
 })();
 
-/* ---------- hero: workflow that runs as you scroll ---------- */
+/* ---------- hero: vertical workflow that builds itself as you scroll ---------- */
 (() => {
-  const sec = document.querySelector(".scrolly"); if (!sec) return;
-  const svg = sec.querySelector("svg.hf");
-  svg.innerHTML = `<defs>
-    <pattern id="hf-dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#DDE1E8"/></pattern>
-    <radialGradient id="hf-vig" cx="50%" cy="58%" r="70%"><stop offset="55%" stop-color="#F7F8FB" stop-opacity="0"/><stop offset="100%" stop-color="#F7F8FB" stop-opacity="1"/></radialGradient>
-    <linearGradient id="hf-glowG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3D63F2"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
-    <filter id="hf-shadow" x="-30%" y="-40%" width="160%" height="200%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1B2550" flood-opacity=".09"/>
-      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1B2550" flood-opacity=".08"/>
-    </filter>
-    <filter id="hf-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-    <filter id="hf-pblur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
-    <marker id="hf-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
-      <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#AEB6C6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    <marker id="hf-arrOn" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
-      <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#3D63F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  </defs>
-  <rect width="1920" height="1080" fill="#F7F8FB"/>
-  <g id="hfCam"><rect x="-400" y="-300" width="2720" height="1680" fill="url(#hf-dots)"/><g id="hfEdges"></g><g id="hfParts"></g><g id="hfNodes"></g></g>
-  <rect width="1920" height="1080" fill="url(#hf-vig)"/>`;
-  const cam = svg.querySelector("#hfCam");
-  
-  const NS = "http://www.w3.org/2000/svg", T = 5;
+  const host = document.querySelector(".vflow"); if (!host) return;
+  const svg = host.querySelector("svg");
+  const NS = "http://www.w3.org/2000/svg";
   const mk = (tag, a = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
   const C = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const E = x => 1 - Math.pow(1 - C(x), 3);
-  const W = 232, H = 80;
-  // icons: generic shapes, no logos
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ICON = {
-    clock:  (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><circle cx="22" cy="22" r="11" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M22 15.5V22l4.5 3" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
-    db:     (c) => `<rect width="44" height="44" rx="11" fill="#F1EDFE"/><ellipse cx="22" cy="14.5" rx="10" ry="4" fill="none" stroke="#7C5CF0" stroke-width="2.2"/><path d="M12 14.5v15c0 2.2 4.5 4 10 4s10-1.8 10-4v-15M12 22c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#7C5CF0" stroke-width="2.2"/>`,
-    ifn:    (c) => `<rect width="44" height="44" rx="11" fill="#FFF4E5"/><path d="M22 10 34 22 22 34 10 22z" fill="none" stroke="#E08A1E" stroke-width="2.4" stroke-linejoin="round"/>`,
-    sheet:  (c) => `<rect width="44" height="44" rx="11" fill="#E8F5EE"/><rect x="11" y="11" width="22" height="22" rx="3" fill="#1F8F55"/><path d="M11 18.5h22M11 25.5h22M18.5 11v22" stroke="#fff" stroke-width="1.6"/>`,
-    gsheet: (c) => `<rect width="44" height="44" rx="11" fill="#E9F7EF"/><path d="M14 9h12l7 7v19a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z" fill="#2DA160"/><rect x="16" y="20" width="12" height="10" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M16 25h12M22 20v10" stroke="#fff" stroke-width="1.6"/>`,
-    gear:   (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><circle cx="22" cy="22" r="5" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M22 10.5v4M22 29.5v4M10.5 22h4M29.5 22h4M13.9 13.9l2.8 2.8M27.3 27.3l2.8 2.8M13.9 30.1l2.8-2.8M27.3 16.7l2.8-2.8" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
-    mail:   (c) => `<rect width="44" height="44" rx="11" fill="#E8F1FD"/><rect x="10" y="14" width="24" height="17" rx="3" fill="#1F6FD1"/><path d="m11 15.5 11 8.5 11-8.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`,
-    doc:    (c) => `<rect width="44" height="44" rx="11" fill="#EEF0FF"/><path d="M15 10h10l6 6v16a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="#fff" stroke="#4F5BD5" stroke-width="2"/><path d="M25 10v6h6M17.5 22h9M17.5 26.5h9M17.5 30.5h5" fill="none" stroke="#4F5BD5" stroke-width="1.8" stroke-linecap="round"/>`,
-    bell:   (c) => `<rect width="44" height="44" rx="11" fill="#F3EEFF"/><path d="M15 28V21a7 7 0 0 1 14 0v7l2 2.5H13z" fill="none" stroke="#7C5CF0" stroke-width="2.2" stroke-linejoin="round"/><path d="M19.5 33a2.6 2.6 0 0 0 5 0" fill="none" stroke="#7C5CF0" stroke-width="2.2" stroke-linecap="round"/>`,
-    chart:  (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><path d="M13 32h19" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><rect x="14.5" y="23" width="4" height="7" rx="1" fill="${c}"/><rect x="20.5" y="17" width="4" height="13" rx="1" fill="#8B5CF6"/><rect x="26.5" y="12.5" width="4" height="17.5" rx="1" fill="${c}"/>`,
-    cloud:  (c) => `<rect width="44" height="44" rx="11" fill="#EAF4FE"/><path d="M15.5 30.5h14a5.5 5.5 0 0 0 .6-11 7.5 7.5 0 0 0-14.3 2.2 4.5 4.5 0 0 0-.3 8.8z" fill="#2F86E0"/>`,
-    check:  (c) => `<rect width="44" height="44" rx="11" fill="#E8F5EE"/><circle cx="22" cy="22" r="11" fill="#1F8F55"/><path d="m16.8 22.3 3.6 3.6 7-7.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-    api:    (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><path d="M17 14l-6 8 6 8M27 14l6 8-6 8M24.5 12.5l-5 19" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`,
+    clock: `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><circle cx="22" cy="22" r="11" fill="none" stroke="#3D63F2" stroke-width="2.4"/><path d="M22 15.5V22l4.5 3" fill="none" stroke="#3D63F2" stroke-width="2.4" stroke-linecap="round"/>`,
+    db: `<rect width="44" height="44" rx="11" fill="#F1EDFE"/><ellipse cx="22" cy="14.5" rx="10" ry="4" fill="none" stroke="#7C5CF0" stroke-width="2.2"/><path d="M12 14.5v15c0 2.2 4.5 4 10 4s10-1.8 10-4v-15M12 22c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#7C5CF0" stroke-width="2.2"/>`,
+    ifn: `<rect width="44" height="44" rx="11" fill="#FFF4E5"/><path d="M22 10 34 22 22 34 10 22z" fill="none" stroke="#E08A1E" stroke-width="2.4" stroke-linejoin="round"/>`,
+    sheet: `<rect width="44" height="44" rx="11" fill="#E8F5EE"/><rect x="11" y="11" width="22" height="22" rx="3" fill="#1F8F55"/><path d="M11 18.5h22M11 25.5h22M18.5 11v22" stroke="#fff" stroke-width="1.6"/>`,
+    gear: `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><circle cx="22" cy="22" r="5" fill="none" stroke="#3D63F2" stroke-width="2.4"/><path d="M22 10.5v4M22 29.5v4M10.5 22h4M29.5 22h4M13.9 13.9l2.8 2.8M27.3 27.3l2.8 2.8M13.9 30.1l2.8-2.8M27.3 16.7l2.8-2.8" stroke="#3D63F2" stroke-width="2.4" stroke-linecap="round"/>`,
+    api: `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><path d="M17 14l-6 8 6 8M27 14l6 8-6 8M24.5 12.5l-5 19" fill="none" stroke="#3D63F2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`,
+    doc: `<rect width="44" height="44" rx="11" fill="#EEF0FF"/><path d="M15 10h10l6 6v16a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="#fff" stroke="#4F5BD5" stroke-width="2"/><path d="M25 10v6h6M17.5 22h9M17.5 26.5h9M17.5 30.5h5" fill="none" stroke="#4F5BD5" stroke-width="1.8" stroke-linecap="round"/>`,
+    chart: `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><path d="M13 32h19" stroke="#3D63F2" stroke-width="2.2" stroke-linecap="round"/><rect x="14.5" y="23" width="4" height="7" rx="1" fill="#3D63F2"/><rect x="20.5" y="17" width="4" height="13" rx="1" fill="#8B5CF6"/><rect x="26.5" y="12.5" width="4" height="17.5" rx="1" fill="#3D63F2"/>`,
+    mail: `<rect width="44" height="44" rx="11" fill="#E8F1FD"/><rect x="10" y="14" width="24" height="17" rx="3" fill="#1F6FD1"/><path d="m11 15.5 11 8.5 11-8.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`,
+    cloud: `<rect width="44" height="44" rx="11" fill="#EAF4FE"/><path d="M15.5 30.5h14a5.5 5.5 0 0 0 .6-11 7.5 7.5 0 0 0-14.3 2.2 4.5 4.5 0 0 0-.3 8.8z" fill="#2F86E0"/>`,
+    check: `<rect width="44" height="44" rx="11" fill="#E8F5EE"/><circle cx="22" cy="22" r="11" fill="#1F8F55"/><path d="m16.8 22.3 3.6 3.6 7-7.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
   };
-  // workflow: x, y (centre), icon, title, subtitle, activation time (s)
-  const X = [0, 1, 2, 3, 4, 5].map(i => 960 + (i - 2.5) * 302);
+  // [column (0..2, 1 = centre), row, icon, title, subtitle]
   const NODES = {
-    trig: [X[0], 690, "clock", "Schedule trigger", "Every month-end, 06:00", 0.10],
-    recv: [X[1], 690, "db", "Receive data", "Read 40 source files", 0.62],
-    ifn:  [X[2], 690, "ifn", "Check rules", "3 branches", 1.10],
-    xl:   [X[3], 530, "sheet", "Update sheets", "Write 1,240 rows", 1.62],
-    proc: [X[3], 690, "gear", "Process data", "Reconcile balances", 1.72],
-    api:  [X[3], 850, "api", "Sync records", "Finance database", 1.82],
-    doc:  [X[4], 530, "doc", "Generate letters", "40 PDF documents", 2.30],
-    rep:  [X[4], 690, "chart", "Create report", "Variance dashboard", 2.40],
-    mail: [X[4], 850, "mail", "Notify owners", "12 email drafts", 2.50],
-    cld:  [X[5], 610, "cloud", "Save to cloud", "Archive by month", 3.02],
-    done: [X[5], 770, "check", "Completed", "No manual steps", 3.22],
+    trig: [1, 0, "clock", "Schedule trigger", "Every month-end, 06:00"],
+    recv: [1, 1, "db", "Receive data", "Read 40 source files"],
+    ifn:  [1, 2, "ifn", "Check rules", "3 branches"],
+    xl:   [0, 3, "sheet", "Update sheets", "Write 1,240 rows"],
+    proc: [1, 3, "gear", "Process data", "Reconcile balances"],
+    api:  [2, 3, "api", "Sync records", "Finance database"],
+    doc:  [0, 4, "doc", "Generate letters", "40 PDF documents"],
+    rep:  [1, 4, "chart", "Create report", "Variance dashboard"],
+    mail: [2, 4, "mail", "Notify owners", "12 email drafts"],
+    cld:  [.5, 5, "cloud", "Save to cloud", "Archive by month"],
+    done: [1.5, 5, "check", "Completed", "No manual steps"],
   };
   const EDGES = [["trig","recv"],["recv","ifn"],["ifn","xl","true"],["ifn","proc"],["ifn","api","false"],
     ["xl","doc"],["proc","rep"],["api","mail"],["proc","doc"],["doc","cld"],["rep","cld"],["rep","done"],["mail","done"]];
-  const nodes = {}, edges = [];
-  const gE = svg.querySelector("#hfEdges"), gP = svg.querySelector("#hfParts"), gN = svg.querySelector("#hfNodes");
-  function path(a, b) {
-    const x1 = a[0] + W / 2 + 8, y1 = a[1], x2 = b[0] - W / 2 - 10, y2 = b[1], dx = (x2 - x1) * .5;
-    return `M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`;
+  const MODES = {
+    wide:    { VW: 1000, W: 272, H: 84, colX: [178, 500, 822], rowY: [40, 210, 380, 590, 790, 1000], VH: 1110, compact: false },
+    compact: { VW: 1000, W: 300, H: 168, colX: [170, 500, 830], rowY: [40, 290, 540, 830, 1110, 1400], VH: 1610, compact: true },
+  };
+  let M, mode, nodes = {}, edges = [];
+  function build(m) {
+    M = MODES[m]; nodes = {}; edges = [];
+    const { VW, VH, W, H } = M;
+    svg.setAttribute("viewBox", `0 0 ${VW} ${VH}`);
+    svg.innerHTML = `<defs>
+      <linearGradient id="vfG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3D63F2"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+      <filter id="vfSh" x="-30%" y="-40%" width="160%" height="200%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1B2550" flood-opacity=".08"/><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1B2550" flood-opacity=".07"/></filter>
+      <filter id="vfBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="vfPb" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+      <marker id="vfA" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${M.compact ? 22 : 13}" markerHeight="${M.compact ? 22 : 13}" orient="auto"><path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#5266EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs><g id="vfE"></g><g id="vfP"></g><g id="vfN"></g>`;
+    const gE = svg.querySelector("#vfE"), gP = svg.querySelector("#vfP"), gN = svg.querySelector("#vfN");
+    const pos = k => { const [c, r] = NODES[k]; const x = M.colX[0] + (M.colX[2] - M.colX[0]) * c / 2; return [x, M.rowY[r]]; };
+    for (const k in NODES) {
+      const [x, y0] = pos(k), [, , ic, title, sub] = NODES[k];
+      const outer = mk("g", {}, gN);
+      const g = mk("g", { transform: `translate(${x - W / 2} ${y0})` }, outer);
+      const glow = mk("rect", { x: -6, y: -6, width: W + 12, height: H + 12, rx: 22, fill: "url(#vfG)", opacity: 0, filter: "url(#vfBl)" }, g);
+      mk("rect", { width: W, height: H, rx: M.compact ? 26 : 16, fill: "#fff", stroke: "#E3E7EE", "stroke-width": M.compact ? 2.4 : 1.4, filter: "url(#vfSh)" }, g);
+      const ring = mk("rect", { x: -1, y: -1, width: W + 2, height: H + 2, rx: M.compact ? 27 : 17, fill: "none", stroke: "url(#vfG)", "stroke-width": M.compact ? 4 : 2.4, opacity: 0 }, g);
+      const icon = mk("g", { transform: M.compact ? "translate(26 24) scale(1.45)" : "translate(16 20)" }, g); icon.innerHTML = ICON[ic];
+      const t1 = mk("text", M.compact ? { x: 26, y: 132, "font-size": 31, "font-weight": 600, fill: "#15171C" } : { x: 72, y: 39, "font-size": 18, "font-weight": 600, fill: "#15171C" }, g); t1.textContent = title;
+      if (!M.compact) { const t2 = mk("text", { x: 72, y: 60, "font-size": 14, fill: "#6B7280" }, g); t2.textContent = sub; }
+      const st = mk("g", { transform: `translate(${W - 8} 8)` }, g);
+      const spbg = mk("circle", { r: M.compact ? 18 : 11, fill: "#fff", opacity: 0 }, st);
+      const spin = mk("circle", { r: M.compact ? 12 : 8, fill: "none", stroke: "#3D63F2", "stroke-width": M.compact ? 3.6 : 2.4, "stroke-dasharray": M.compact ? "50 80" : "34 50", "stroke-linecap": "round", opacity: 0 }, st);
+      const ok = mk("g", { opacity: 0 }, st);
+      mk("circle", { r: M.compact ? 18 : 11, fill: "#1F8F55", stroke: "#fff", "stroke-width": 2.5 }, ok);
+      mk("path", { d: M.compact ? "m-7 .4 4.8 4.8 9.3-9.8" : "m-4.2 .2 2.9 2.9 5.6-5.9", fill: "none", stroke: "#fff", "stroke-width": M.compact ? 3.4 : 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, ok);
+      const bar = mk("rect", { x: 16, y: H - 7, width: 0, height: M.compact ? 5 : 3, rx: 2, fill: "url(#vfG)" }, g);
+      nodes[k] = { outer, glow, ring, spin, spbg, ok, bar, x, y: y0 };
+    }
+    for (const [s, d, tag] of EDGES) {
+      const a = nodes[s], b = nodes[d];
+      const x1 = a.x, y1 = a.y + H + 4, x2 = b.x, y2 = b.y - 8, dy = (y2 - y1) * .5;
+      const pd = `M${x1} ${y1}C${x1} ${y1 + dy} ${x2} ${y2 - dy} ${x2} ${y2}`;
+      const base = mk("path", { d: pd, fill: "none", stroke: "none" }, gE);
+      const on = mk("path", { d: pd, fill: "none", stroke: "#5266EE", "stroke-width": M.compact ? 4 : 2.6, "stroke-linecap": "round", opacity: 0 }, gE);
+      const L = base.getTotalLength();
+      let label = null;
+      if (tag) { const p = base.getPointAtLength(L * .45);
+        label = mk("g", { transform: `translate(${p.x} ${p.y})`, opacity: 0 }, gE);
+        const s2 = M.compact ? 1.7 : 1;
+        mk("rect", { x: -26 * s2, y: -13 * s2, width: 52 * s2, height: 26 * s2, rx: 13 * s2, fill: "#fff", stroke: "#E2E6EE" }, label);
+        const t = mk("text", { x: 0, y: 5 * s2, "text-anchor": "middle", "font-size": 13.5 * s2, "font-weight": 600, fill: tag === "true" ? "#1F8F55" : "#7C5CF0" }, label); t.textContent = tag; }
+      const head = mk("circle", { r: M.compact ? 8 : 5.5, fill: "#3D63F2", opacity: 0 }, gP);
+      const halo = mk("circle", { r: M.compact ? 20 : 13, fill: "#3D63F2", opacity: 0, filter: "url(#vfPb)" }, gP);
+      edges.push({ s, d, base, on, L, label, head, halo });
+    }
   }
-  for (const [s, d, tag] of EDGES) {
-    const pd = path(NODES[s], NODES[d]);
-    const base = mk("path", { d: pd, fill: "none", stroke: "#C9CFDA", "stroke-width": 2, "marker-end": "url(#hf-arr)" }, gE);
-    const on = mk("path", { d: pd, fill: "none", stroke: "url(#hf-glowG)", "stroke-width": 2.6, "marker-end": "url(#hf-arrOn)", opacity: 0 }, gE);
-    const flow = mk("path", { d: pd, fill: "none", stroke: "#3D63F2", "stroke-width": 2.2, "stroke-dasharray": "2 14", "stroke-linecap": "round", opacity: 0 }, gE);
-    const L = base.getTotalLength();
-    let label = null;
-    if (tag) { const p = base.getPointAtLength(L * .42);
-      label = mk("g", { transform: `translate(${p.x} ${p.y})` }, gE);
-      mk("rect", { x: -26, y: -13, width: 52, height: 26, rx: 13, fill: "#fff", stroke: "#E2E6EE" }, label);
-      const t = mk("text", { x: 0, y: 5, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: tag === "true" ? "#1F8F55" : "#7C5CF0" }, label); t.textContent = tag; }
-    const trail = [...Array(6)].map((_, i) => mk("circle", { r: 6 - i * .8, fill: i ? "#8B5CF6" : "#3D63F2", opacity: 0 }, gP));
-    const halo = mk("circle", { r: 13, fill: "#3D63F2", opacity: 0, filter: "url(#hf-pblur)" }, gP);
-    edges.push({ s, d, base, on, flow, L, trail, halo, t0: NODES[s][5] + .18, t1: NODES[d][5] - .02 });
-  }
-  for (const k in NODES) {
-    const [x, y, ic, title, sub] = NODES[k];
-    const g = mk("g", { transform: `translate(${x - W / 2} ${y - H / 2})` }, gN);
-    const glow = mk("rect", { x: -6, y: -6, width: W + 12, height: H + 12, rx: 20, fill: "url(#hf-glowG)", opacity: 0, filter: "url(#hf-blur)" }, g);
-    const card = mk("rect", { width: W, height: H, rx: 16, fill: "#fff", stroke: "#E3E7EE", "stroke-width": 1.4, filter: "url(#hf-shadow)" }, g);
-    const ring = mk("rect", { x: -1, y: -1, width: W + 2, height: H + 2, rx: 17, fill: "none", stroke: "url(#hf-glowG)", "stroke-width": 2.4, opacity: 0 }, g);
-    const icon = mk("g", { transform: "translate(16 18)" }, g); icon.innerHTML = ICON[ic]("#3D63F2");
-    const t1 = mk("text", { x: 70, y: 37, class: "lbl" }, g); t1.textContent = title;
-    const t2 = mk("text", { x: 70, y: 58, class: "sub" }, g); t2.textContent = sub;
-    // ports
-    if (k !== "trig") mk("circle", { cx: -1, cy: H / 2, r: 5, fill: "#fff", stroke: "#C9CFDA", "stroke-width": 1.6 }, g);
-    if (k !== "done" && k !== "cld") mk("circle", { cx: W + 1, cy: H / 2, r: 5, fill: "#fff", stroke: "#C9CFDA", "stroke-width": 1.6 }, g);
-    // status: spinner while running, then a check
-    const st = mk("g", { transform: `translate(${W - 6} 6)` }, g);
-    mk("circle", { r: 11, fill: "#fff", opacity: 0, class: "spbg" }, st);
-    const spin = mk("circle", { r: 8, fill: "none", stroke: "#3D63F2", "stroke-width": 2.4, "stroke-dasharray": "34 50", "stroke-linecap": "round", opacity: 0 }, st);
-    const ok = mk("g", { opacity: 0 }, st);
-    mk("circle", { r: 11, fill: "#1F8F55", stroke: "#fff", "stroke-width": 2.5 }, ok);
-    mk("path", { d: "m-4.2 .2 2.9 2.9 5.6-5.9", fill: "none", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, ok);
-    const bar = mk("rect", { x: 16, y: H - 6, width: 0, height: 3, rx: 1.5, fill: "url(#hf-glowG)" }, g);
-    nodes[k] = { g, glow, ring, spin, ok, bar, a: NODES[k][5], x, y };
-  }
-  const RUN = .42, HOLD_END = 4.45, FADE = .5;
-  function render(t) {
-    t = ((t % T) + T) % T;
-    const reset = C((t - HOLD_END) / FADE);              // everything relaxes back to idle before the loop restarts
-    // camera: slow zoom-out that reveals the whole flow as you scroll
-    const z = 1.0 - .085 * E(t / 4.2), px = 0, py = 0;
-    cam.setAttribute("transform", `translate(960 690) scale(${z.toFixed(5)}) translate(${(-960 + px).toFixed(2)} ${(-690 + py).toFixed(2)})`);
+  function layout() { const m = host.clientWidth < 700 ? "compact" : "wide"; if (m !== mode) { mode = m; build(m); } }
+  function update() {
+    ticking = false; layout();
+    const r = svg.getBoundingClientRect(), sc = r.width / M.VW, vh = innerHeight;
+    const line = vh * .78;                                   // the "reading line": things below it are not built yet
+    const at = y => (line - (r.top + y * sc)) / sc;          // how far the reading line has passed a point (in drawing units)
+    const span = M.compact ? 230 : 150;                       // scroll distance (drawing units) to build one node
     for (const k in nodes) {
-      const n = nodes[k], u = t - n.a;
-      const act = u < 0 ? 0 : 1, run = C(u / RUN), done = C((u - RUN) / .18);
-      const live = act * (1 - reset);
-      n.glow.setAttribute("opacity", (live * (.10 + .22 * Math.exp(-Math.max(0, u - RUN) * 2.2) * (u > 0 ? 1 : 0))).toFixed(3));
-      n.ring.setAttribute("opacity", (live * (.55 + .45 * (1 - done))).toFixed(3));
-      n.spin.setAttribute("opacity", (act * (1 - done)).toFixed(3)); n.spin.previousSibling.setAttribute("opacity", (act * (1 - done)).toFixed(3));
-      n.spin.setAttribute("transform", `rotate(${(t * 520) % 360})`);
-      n.ok.setAttribute("opacity", (done * (1 - reset)).toFixed(3));
-      n.ok.setAttribute("transform", `scale(${(.6 + .4 * E(done / .9)).toFixed(3)})`);
-      n.bar.setAttribute("width", ((W - 32) * E(run) * act).toFixed(1));
-      n.bar.setAttribute("opacity", ((1 - done * .65) * act * (1 - reset)).toFixed(3));
-      const pop = act ? 1 + .035 * Math.sin(Math.PI * C(u / .35)) : 1;
-      n.g.setAttribute("transform", `translate(${n.x - W / 2 * pop} ${n.y - H / 2 * pop}) scale(${pop.toFixed(4)})`);
+      const n = nodes[k], u = reduce ? 9 : at(n.y) / span;     // 0 → appears, .45 → running, 1 → done
+      const app = E(u / .35), run = C((u - .3) / .5), done = C((u - .8) / .2);
+      n.outer.setAttribute("opacity", app.toFixed(3));
+      n.outer.setAttribute("transform", `translate(0 ${((1 - app) * 26).toFixed(1)})`);
+      n.ring.setAttribute("opacity", (C((u - .3) / .1) * (1 - done * .45)).toFixed(3));
+      n.glow.setAttribute("opacity", (C((u - .3) / .1) * (1 - done) * .28).toFixed(3));
+      const sp = C((u - .3) / .05) * (1 - done);
+      n.spin.setAttribute("opacity", sp.toFixed(3)); n.spbg.setAttribute("opacity", sp.toFixed(3));
+      n.spin.setAttribute("transform", `rotate(${(scrollY * 1.6) % 360})`);
+      n.ok.setAttribute("opacity", done.toFixed(3));
+      n.ok.setAttribute("transform", `scale(${(.6 + .4 * E(done)).toFixed(3)})`);
+      n.bar.setAttribute("width", ((M.W - 32) * E(run)).toFixed(1));
+      n.bar.setAttribute("opacity", (C(run * 4) * (1 - done * .7)).toFixed(3));
     }
     for (const e of edges) {
-      const u = (t - e.t0) / (e.t1 - e.t0);
-      const lit = C(u * 1.1) * (1 - reset);
-      e.on.setAttribute("opacity", (lit * .9).toFixed(3));
-      e.on.setAttribute("stroke-dasharray", `${(e.L * E(C(u))).toFixed(1)} ${e.L}`);
-      // continuous data flow along completed connections (period divides the loop)
-      e.flow.setAttribute("opacity", (C((u - 1) * 3) * (1 - reset) * .55).toFixed(3));
-      e.flow.setAttribute("stroke-dashoffset", (-(t / T) * 16 * 20).toFixed(1));
-      // the travelling signal
-      const vis = u > -.02 && u < 1.08 ? 1 : 0;
-      e.trail.forEach((c, i) => {
-        const q = C(E(C(u)) - i * .035);
-        const p = e.base.getPointAtLength(e.L * q);
-        c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
-        c.setAttribute("opacity", (vis * (1 - i / 6) * (u < 1 ? 1 : C((1.08 - u) / .08))).toFixed(3));
-      });
-      const hp = e.base.getPointAtLength(e.L * E(C(u)));
-      e.halo.setAttribute("cx", hp.x); e.halo.setAttribute("cy", hp.y);
-      e.halo.setAttribute("opacity", (vis * .45 * (u < 1 ? 1 : C((1.08 - u) / .08))).toFixed(3));
+      const a = nodes[e.s], b = nodes[e.d];
+      const from = a.y + M.H * .55, to = b.y;               // the arrow grows while the reading line moves between the two boxes
+      const u = reduce ? 1 : C((at(from) - span * .8) / Math.max(40, (to - from) + span * .1));
+      e.on.setAttribute("opacity", u > 0 ? 1 : 0);
+      if (u > .97) e.on.setAttribute("marker-end", "url(#vfA)"); else e.on.removeAttribute("marker-end");
+      e.on.setAttribute("stroke-dasharray", `${(e.L * E(u)).toFixed(1)} ${e.L}`);
+      if (e.label) e.label.setAttribute("opacity", C(u * 3).toFixed(3));
+      const p = e.base.getPointAtLength(e.L * E(u)), vis = u > 0 && u < 1 ? 1 : 0;
+      e.head.setAttribute("cx", p.x); e.head.setAttribute("cy", p.y); e.head.setAttribute("opacity", vis);
+      e.halo.setAttribute("cx", p.x); e.halo.setAttribute("cy", p.y); e.halo.setAttribute("opacity", vis * .45);
     }
   }
-  
-  
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fit = () => svg.setAttribute("viewBox", innerWidth < 760 ? "70 420 1780 560" : "0 0 1920 1080");
   let ticking = false;
-  function update() {
-    ticking = false;
-    const top = sec.getBoundingClientRect().top - 64, span = sec.offsetHeight - (innerHeight - 64);
-    const p = reduce ? 1 : Math.max(0, Math.min(1, -top / span));
-    render(.02 + p * 4.2);
-  }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", () => { fit(); req(); }); fit(); update();
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); update();
 })();
 
 /* ---------- language: EN / ES ---------- */

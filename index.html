@@ -121,16 +121,23 @@
   .steps li { margin-bottom: 10px; padding-left: 6px; }
   .steps li::marker { font-weight: 600; color: var(--muted); font-size: .9em; }
 
-  /* ---------- hero: looping workflow ---------- */
-  .hero { padding-top: 36px; }
-  .hero-card { position: relative; border-radius: 22px; overflow: hidden; background: #F7F8FB; border: 1px solid var(--line); aspect-ratio: 16 / 9; }
-  .hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero h1 { position: relative; margin: 0; padding: 5.5% 6.5% 0; font-size: clamp(1.9rem, 3.7vw, 3.3rem); line-height: 1.06; letter-spacing: -.03em; max-width: 20em; }
+  /* ---------- hero: workflow driven by scroll ---------- */
+  .scrolly { height: 260vh; position: relative; }
+  .scrolly .stick { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); display: flex; align-items: center; }
+  .hero-card { position: relative; width: 100%; max-width: calc((100svh - 64px - 48px) * 16 / 9); margin: 0 auto; aspect-ratio: 16 / 9;
+               border-radius: 22px; overflow: hidden; background: #F7F8FB; border: 1px solid var(--line); }
+  .hero-card svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; font-family: var(--sans); }
+  .hero-card svg .lbl { font-size: 18px; font-weight: 600; fill: #15171C; }
+  .hero-card svg .sub { font-size: 14px; font-weight: 400; fill: #6B7280; }
+  .hero-card h1 { position: relative; margin: 0; padding: 5.5% 6.5% 0; font-size: clamp(1.9rem, 3.7vw, 3.3rem); line-height: 1.06; letter-spacing: -.03em; max-width: 20em; }
   @media (max-width: 760px) {
-    .hero h1 { padding: 0 0 22px; }
-    .hero-card { display: flex; flex-direction: column-reverse; aspect-ratio: auto; background: none; border: 0; border-radius: 0; overflow: visible; }
-    .hero-vid { position: relative; inset: auto; aspect-ratio: 16 / 8; object-position: 50% 88%; border-radius: 16px; border: 1px solid var(--line); background: #F7F8FB; }
+    .scrolly { height: 200vh; }
+    .scrolly .stick { align-items: flex-start; padding-top: 28px; }
+    .hero-card { display: flex; flex-direction: column-reverse; aspect-ratio: auto; max-width: none; background: none; border: 0; border-radius: 0; overflow: visible; }
+    .hero-card svg { position: relative; inset: auto; height: auto; aspect-ratio: 1780 / 560; border-radius: 14px; border: 1px solid var(--line); background: #F7F8FB; }
+    .hero-card h1 { padding: 0 0 24px; }
   }
+  @media (prefers-reduced-motion: reduce) { .scrolly { height: auto; } .scrolly .stick { position: static; height: auto; padding: 32px 0 0; } }
   .rest { padding: 40px 0 120px; max-width: 860px; }
   .rest p.lede { font-size: 1.22rem; line-height: 1.65; color: var(--muted); max-width: 36em; margin: 0 0 40px; }
   @media (max-width: 640px) {
@@ -186,10 +193,12 @@
 </div></header>
 
 <div class="wrap">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-card">
-      <video class="hero-vid" src="hero.mp4?v=1" poster="hero.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-      <h1 id="hero-title">Automate your tasks and win back crucial time at month&#8209;end.</h1>
+  <section class="scrolly" aria-labelledby="hero-title">
+    <div class="stick">
+      <div class="hero-card">
+        <svg class="hf" viewBox="0 0 1920 1080" role="img" aria-label="An automated workflow runs step by step: a trigger starts it, data is read and checked, three branches run in parallel, and every step is completed without manual work."></svg>
+        <h1 id="hero-title">Automate your tasks and win back crucial time at month&#8209;end.</h1>
+      </div>
     </div>
   </section>
   <section class="rest">
@@ -392,18 +401,173 @@
   }
 })();
 
-/* ---------- hero loop: respect reduced motion ---------- */
+/* ---------- hero: workflow that runs as you scroll ---------- */
 (() => {
-  const v = document.querySelector(".hero-vid"); if (!v) return;
-  const mq = matchMedia("(prefers-reduced-motion: reduce)");
-  const apply = () => { if (mq.matches) { v.pause(); v.removeAttribute("autoplay"); } else { v.play().catch(() => {}); } };
-  apply(); mq.addEventListener?.("change", apply);
+  const sec = document.querySelector(".scrolly"); if (!sec) return;
+  const svg = sec.querySelector("svg.hf");
+  svg.innerHTML = `<defs>
+    <pattern id="hf-dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#DDE1E8"/></pattern>
+    <radialGradient id="hf-vig" cx="50%" cy="58%" r="70%"><stop offset="55%" stop-color="#F7F8FB" stop-opacity="0"/><stop offset="100%" stop-color="#F7F8FB" stop-opacity="1"/></radialGradient>
+    <linearGradient id="hf-glowG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3D63F2"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+    <filter id="hf-shadow" x="-30%" y="-40%" width="160%" height="200%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1B2550" flood-opacity=".09"/>
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1B2550" flood-opacity=".08"/>
+    </filter>
+    <filter id="hf-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="hf-pblur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+    <marker id="hf-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#AEB6C6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="hf-arrOn" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#3D63F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#F7F8FB"/>
+  <g id="hfCam"><rect x="-400" y="-300" width="2720" height="1680" fill="url(#hf-dots)"/><g id="hfEdges"></g><g id="hfParts"></g><g id="hfNodes"></g></g>
+  <rect width="1920" height="1080" fill="url(#hf-vig)"/>`;
+  const cam = svg.querySelector("#hfCam");
+  
+  const NS = "http://www.w3.org/2000/svg", T = 5;
+  const mk = (tag, a = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+  const C = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const E = x => 1 - Math.pow(1 - C(x), 3);
+  const W = 232, H = 80;
+  // icons: generic shapes, no logos
+  const ICON = {
+    clock:  (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><circle cx="22" cy="22" r="11" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M22 15.5V22l4.5 3" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
+    db:     (c) => `<rect width="44" height="44" rx="11" fill="#F1EDFE"/><ellipse cx="22" cy="14.5" rx="10" ry="4" fill="none" stroke="#7C5CF0" stroke-width="2.2"/><path d="M12 14.5v15c0 2.2 4.5 4 10 4s10-1.8 10-4v-15M12 22c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#7C5CF0" stroke-width="2.2"/>`,
+    ifn:    (c) => `<rect width="44" height="44" rx="11" fill="#FFF4E5"/><path d="M22 10 34 22 22 34 10 22z" fill="none" stroke="#E08A1E" stroke-width="2.4" stroke-linejoin="round"/>`,
+    sheet:  (c) => `<rect width="44" height="44" rx="11" fill="#E8F5EE"/><rect x="11" y="11" width="22" height="22" rx="3" fill="#1F8F55"/><path d="M11 18.5h22M11 25.5h22M18.5 11v22" stroke="#fff" stroke-width="1.6"/>`,
+    gsheet: (c) => `<rect width="44" height="44" rx="11" fill="#E9F7EF"/><path d="M14 9h12l7 7v19a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z" fill="#2DA160"/><rect x="16" y="20" width="12" height="10" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M16 25h12M22 20v10" stroke="#fff" stroke-width="1.6"/>`,
+    gear:   (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><circle cx="22" cy="22" r="5" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M22 10.5v4M22 29.5v4M10.5 22h4M29.5 22h4M13.9 13.9l2.8 2.8M27.3 27.3l2.8 2.8M13.9 30.1l2.8-2.8M27.3 16.7l2.8-2.8" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
+    mail:   (c) => `<rect width="44" height="44" rx="11" fill="#E8F1FD"/><rect x="10" y="14" width="24" height="17" rx="3" fill="#1F6FD1"/><path d="m11 15.5 11 8.5 11-8.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`,
+    doc:    (c) => `<rect width="44" height="44" rx="11" fill="#EEF0FF"/><path d="M15 10h10l6 6v16a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="#fff" stroke="#4F5BD5" stroke-width="2"/><path d="M25 10v6h6M17.5 22h9M17.5 26.5h9M17.5 30.5h5" fill="none" stroke="#4F5BD5" stroke-width="1.8" stroke-linecap="round"/>`,
+    bell:   (c) => `<rect width="44" height="44" rx="11" fill="#F3EEFF"/><path d="M15 28V21a7 7 0 0 1 14 0v7l2 2.5H13z" fill="none" stroke="#7C5CF0" stroke-width="2.2" stroke-linejoin="round"/><path d="M19.5 33a2.6 2.6 0 0 0 5 0" fill="none" stroke="#7C5CF0" stroke-width="2.2" stroke-linecap="round"/>`,
+    chart:  (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><path d="M13 32h19" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><rect x="14.5" y="23" width="4" height="7" rx="1" fill="${c}"/><rect x="20.5" y="17" width="4" height="13" rx="1" fill="#8B5CF6"/><rect x="26.5" y="12.5" width="4" height="17.5" rx="1" fill="${c}"/>`,
+    cloud:  (c) => `<rect width="44" height="44" rx="11" fill="#EAF4FE"/><path d="M15.5 30.5h14a5.5 5.5 0 0 0 .6-11 7.5 7.5 0 0 0-14.3 2.2 4.5 4.5 0 0 0-.3 8.8z" fill="#2F86E0"/>`,
+    check:  (c) => `<rect width="44" height="44" rx="11" fill="#E8F5EE"/><circle cx="22" cy="22" r="11" fill="#1F8F55"/><path d="m16.8 22.3 3.6 3.6 7-7.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    api:    (c) => `<rect width="44" height="44" rx="11" fill="#EEF2FF"/><path d="M17 14l-6 8 6 8M27 14l6 8-6 8M24.5 12.5l-5 19" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  };
+  // workflow: x, y (centre), icon, title, subtitle, activation time (s)
+  const X = [0, 1, 2, 3, 4, 5].map(i => 960 + (i - 2.5) * 302);
+  const NODES = {
+    trig: [X[0], 690, "clock", "Schedule trigger", "Every month-end, 06:00", 0.10],
+    recv: [X[1], 690, "db", "Receive data", "Read 40 source files", 0.62],
+    ifn:  [X[2], 690, "ifn", "Check rules", "3 branches", 1.10],
+    xl:   [X[3], 530, "sheet", "Update sheets", "Write 1,240 rows", 1.62],
+    proc: [X[3], 690, "gear", "Process data", "Reconcile balances", 1.72],
+    api:  [X[3], 850, "api", "Sync records", "Finance database", 1.82],
+    doc:  [X[4], 530, "doc", "Generate letters", "40 PDF documents", 2.30],
+    rep:  [X[4], 690, "chart", "Create report", "Variance dashboard", 2.40],
+    mail: [X[4], 850, "mail", "Notify owners", "12 email drafts", 2.50],
+    cld:  [X[5], 610, "cloud", "Save to cloud", "Archive by month", 3.02],
+    done: [X[5], 770, "check", "Completed", "No manual steps", 3.22],
+  };
+  const EDGES = [["trig","recv"],["recv","ifn"],["ifn","xl","true"],["ifn","proc"],["ifn","api","false"],
+    ["xl","doc"],["proc","rep"],["api","mail"],["proc","doc"],["doc","cld"],["rep","cld"],["rep","done"],["mail","done"]];
+  const nodes = {}, edges = [];
+  const gE = svg.querySelector("#hfEdges"), gP = svg.querySelector("#hfParts"), gN = svg.querySelector("#hfNodes");
+  function path(a, b) {
+    const x1 = a[0] + W / 2 + 8, y1 = a[1], x2 = b[0] - W / 2 - 10, y2 = b[1], dx = (x2 - x1) * .5;
+    return `M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`;
+  }
+  for (const [s, d, tag] of EDGES) {
+    const pd = path(NODES[s], NODES[d]);
+    const base = mk("path", { d: pd, fill: "none", stroke: "#C9CFDA", "stroke-width": 2, "marker-end": "url(#hf-arr)" }, gE);
+    const on = mk("path", { d: pd, fill: "none", stroke: "url(#hf-glowG)", "stroke-width": 2.6, "marker-end": "url(#hf-arrOn)", opacity: 0 }, gE);
+    const flow = mk("path", { d: pd, fill: "none", stroke: "#3D63F2", "stroke-width": 2.2, "stroke-dasharray": "2 14", "stroke-linecap": "round", opacity: 0 }, gE);
+    const L = base.getTotalLength();
+    let label = null;
+    if (tag) { const p = base.getPointAtLength(L * .42);
+      label = mk("g", { transform: `translate(${p.x} ${p.y})` }, gE);
+      mk("rect", { x: -26, y: -13, width: 52, height: 26, rx: 13, fill: "#fff", stroke: "#E2E6EE" }, label);
+      const t = mk("text", { x: 0, y: 5, "text-anchor": "middle", "font-size": 13.5, "font-weight": 600, fill: tag === "true" ? "#1F8F55" : "#7C5CF0" }, label); t.textContent = tag; }
+    const trail = [...Array(6)].map((_, i) => mk("circle", { r: 6 - i * .8, fill: i ? "#8B5CF6" : "#3D63F2", opacity: 0 }, gP));
+    const halo = mk("circle", { r: 13, fill: "#3D63F2", opacity: 0, filter: "url(#hf-pblur)" }, gP);
+    edges.push({ s, d, base, on, flow, L, trail, halo, t0: NODES[s][5] + .18, t1: NODES[d][5] - .02 });
+  }
+  for (const k in NODES) {
+    const [x, y, ic, title, sub] = NODES[k];
+    const g = mk("g", { transform: `translate(${x - W / 2} ${y - H / 2})` }, gN);
+    const glow = mk("rect", { x: -6, y: -6, width: W + 12, height: H + 12, rx: 20, fill: "url(#hf-glowG)", opacity: 0, filter: "url(#hf-blur)" }, g);
+    const card = mk("rect", { width: W, height: H, rx: 16, fill: "#fff", stroke: "#E3E7EE", "stroke-width": 1.4, filter: "url(#hf-shadow)" }, g);
+    const ring = mk("rect", { x: -1, y: -1, width: W + 2, height: H + 2, rx: 17, fill: "none", stroke: "url(#hf-glowG)", "stroke-width": 2.4, opacity: 0 }, g);
+    const icon = mk("g", { transform: "translate(16 18)" }, g); icon.innerHTML = ICON[ic]("#3D63F2");
+    const t1 = mk("text", { x: 70, y: 37, class: "lbl" }, g); t1.textContent = title;
+    const t2 = mk("text", { x: 70, y: 58, class: "sub" }, g); t2.textContent = sub;
+    // ports
+    if (k !== "trig") mk("circle", { cx: -1, cy: H / 2, r: 5, fill: "#fff", stroke: "#C9CFDA", "stroke-width": 1.6 }, g);
+    if (k !== "done" && k !== "cld") mk("circle", { cx: W + 1, cy: H / 2, r: 5, fill: "#fff", stroke: "#C9CFDA", "stroke-width": 1.6 }, g);
+    // status: spinner while running, then a check
+    const st = mk("g", { transform: `translate(${W - 6} 6)` }, g);
+    mk("circle", { r: 11, fill: "#fff", opacity: 0, class: "spbg" }, st);
+    const spin = mk("circle", { r: 8, fill: "none", stroke: "#3D63F2", "stroke-width": 2.4, "stroke-dasharray": "34 50", "stroke-linecap": "round", opacity: 0 }, st);
+    const ok = mk("g", { opacity: 0 }, st);
+    mk("circle", { r: 11, fill: "#1F8F55", stroke: "#fff", "stroke-width": 2.5 }, ok);
+    mk("path", { d: "m-4.2 .2 2.9 2.9 5.6-5.9", fill: "none", stroke: "#fff", "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, ok);
+    const bar = mk("rect", { x: 16, y: H - 6, width: 0, height: 3, rx: 1.5, fill: "url(#hf-glowG)" }, g);
+    nodes[k] = { g, glow, ring, spin, ok, bar, a: NODES[k][5], x, y };
+  }
+  const RUN = .42, HOLD_END = 4.45, FADE = .5;
+  function render(t) {
+    t = ((t % T) + T) % T;
+    const reset = C((t - HOLD_END) / FADE);              // everything relaxes back to idle before the loop restarts
+    // camera: slow zoom-out that reveals the whole flow as you scroll
+    const z = 1.0 - .085 * E(t / 4.2), px = 0, py = 0;
+    cam.setAttribute("transform", `translate(960 690) scale(${z.toFixed(5)}) translate(${(-960 + px).toFixed(2)} ${(-690 + py).toFixed(2)})`);
+    for (const k in nodes) {
+      const n = nodes[k], u = t - n.a;
+      const act = u < 0 ? 0 : 1, run = C(u / RUN), done = C((u - RUN) / .18);
+      const live = act * (1 - reset);
+      n.glow.setAttribute("opacity", (live * (.10 + .22 * Math.exp(-Math.max(0, u - RUN) * 2.2) * (u > 0 ? 1 : 0))).toFixed(3));
+      n.ring.setAttribute("opacity", (live * (.55 + .45 * (1 - done))).toFixed(3));
+      n.spin.setAttribute("opacity", (act * (1 - done)).toFixed(3)); n.spin.previousSibling.setAttribute("opacity", (act * (1 - done)).toFixed(3));
+      n.spin.setAttribute("transform", `rotate(${(t * 520) % 360})`);
+      n.ok.setAttribute("opacity", (done * (1 - reset)).toFixed(3));
+      n.ok.setAttribute("transform", `scale(${(.6 + .4 * E(done / .9)).toFixed(3)})`);
+      n.bar.setAttribute("width", ((W - 32) * E(run) * act).toFixed(1));
+      n.bar.setAttribute("opacity", ((1 - done * .65) * act * (1 - reset)).toFixed(3));
+      const pop = act ? 1 + .035 * Math.sin(Math.PI * C(u / .35)) : 1;
+      n.g.setAttribute("transform", `translate(${n.x - W / 2 * pop} ${n.y - H / 2 * pop}) scale(${pop.toFixed(4)})`);
+    }
+    for (const e of edges) {
+      const u = (t - e.t0) / (e.t1 - e.t0);
+      const lit = C(u * 1.1) * (1 - reset);
+      e.on.setAttribute("opacity", (lit * .9).toFixed(3));
+      e.on.setAttribute("stroke-dasharray", `${(e.L * E(C(u))).toFixed(1)} ${e.L}`);
+      // continuous data flow along completed connections (period divides the loop)
+      e.flow.setAttribute("opacity", (C((u - 1) * 3) * (1 - reset) * .55).toFixed(3));
+      e.flow.setAttribute("stroke-dashoffset", (-(t / T) * 16 * 20).toFixed(1));
+      // the travelling signal
+      const vis = u > -.02 && u < 1.08 ? 1 : 0;
+      e.trail.forEach((c, i) => {
+        const q = C(E(C(u)) - i * .035);
+        const p = e.base.getPointAtLength(e.L * q);
+        c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
+        c.setAttribute("opacity", (vis * (1 - i / 6) * (u < 1 ? 1 : C((1.08 - u) / .08))).toFixed(3));
+      });
+      const hp = e.base.getPointAtLength(e.L * E(C(u)));
+      e.halo.setAttribute("cx", hp.x); e.halo.setAttribute("cy", hp.y);
+      e.halo.setAttribute("opacity", (vis * .45 * (u < 1 ? 1 : C((1.08 - u) / .08))).toFixed(3));
+    }
+  }
+  
+  
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fit = () => svg.setAttribute("viewBox", innerWidth < 760 ? "70 420 1780 560" : "0 0 1920 1080");
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const top = sec.getBoundingClientRect().top - 64, span = sec.offsetHeight - (innerHeight - 64);
+    const p = reduce ? 1 : Math.max(0, Math.min(1, -top / span));
+    render(.02 + p * 4.2);
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", () => { fit(); req(); }); fit(); update();
 })();
 
 /* ---------- language: EN / ES ---------- */
 (() => {
   const ES = {"Projects": "Proyectos", "Contact": "Contacto", "I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.": "Convierto tareas manuales y repetitivas en flujos que funcionan solos. Cuando algo no cuadra, la IA propone una solución y una persona la revisa y la aprueba cuando hace falta.", "See the projects": "Ver los proyectos", "Get in touch": "Contactar", "350+ hours a month": "Más de 350 horas al mes", "of manual work removed by automations at Mercedes-Benz Financial Services.": "de trabajo manual eliminadas con automatizaciones en Mercedes-Benz Financial Services.", "Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.": "Sí, básicamente automaticé mi propio trabajo a jornada completa como analista financiera, y ahora automatizar es mi trabajo.", "Is there a process your team does every month, always in the same way?": "¿Hay algún proceso que tu equipo haga cada mes, siempre de la misma forma?", "Then it can probably run by itself. I find those processes and look for the best way to improve or automate them. People always make the final decision when needed.": "Entonces probablemente pueda funcionar solo. Encuentro esos procesos y busco la mejor forma de mejorarlos o automatizarlos. Las personas siempre toman la decisión final cuando hace falta.", "Tell me about your processes": "Cuéntame tus procesos", "A process can be automated if:": "Un proceso se puede automatizar si:", "The steps are mostly the same every day, week or month": "Los pasos son casi siempre los mismos cada día, semana o mes", "People download files from a system and then work on them in Excel": "Se descargan archivos de un sistema y luego se trabajan en Excel", "Someone cross-checks, filters or adjusts figures between files, always following the same logic": "Alguien cruza, filtra o ajusta cifras entre archivos, siempre con la misma lógica", "What your team gets:": "Qué gana tu equipo:", "Hours back every month, when time matters most": "Horas recuperadas cada mes, justo cuando más importa el tiempo", "Every decision made by the flow or by AI is recorded and can be reverted": "Cada decisión del flujo o de la IA queda registrada y se puede revertir", "Exceptions are reviewed by a person when needed": "Las excepciones las revisa una persona cuando hace falta", "Fewer human errors": "Menos errores humanos", "Built for real month-end work. Each project has a short video of the before and after, from complex projects that involve several systems and analysis to simple day-to-day tasks.": "Hechos para el trabajo real de cierre de mes. Cada proyecto tiene un vídeo corto del antes y el después, desde proyectos complejos con varios sistemas y análisis hasta tareas sencillas del día a día.", "Interest and liquidity risk letters": "Cartas de riesgo de tipo de interés y liquidez", "In production": "En producción", "160 hours": "160 horas", "saved every month": "ahorradas cada mes", "Every month the team prepares a risk letter for each of the 40 companies in the group. Analysts opened dozens of spreadsheets, cross-checked numbers between files and wrote each letter with the results: 8 people, 2 weeks a month, working towards a deadline.": "Cada mes el equipo prepara una carta de riesgo para cada una de las 40 empresas del grupo. Los analistas abrían decenas de hojas de cálculo, cruzaban cifras entre archivos y redactaban cada carta con los resultados: 8 personas, 2 semanas al mes, con una fecha límite.", "Read every file": "Lee todos los archivos", "Check the analysts' rules": "Aplica las reglas de los analistas", "Look into what's off, propose a fix": "Investiga lo que no cuadra y propone una solución", "Write the letter": "Redacta la carta", "Attach it to the email": "La adjunta al email", "Analyst": "Analista", "Review and click Send": "Revisa y pulsa Enviar", "a person decides": "decide una persona", "AI drafts, a person reviews": "la IA redacta, una persona revisa", "The workflow reads the numbers from every Excel file involved, for every company.": "El flujo lee las cifras de todos los Excel implicados, para cada empresa.", "It checks them against the same rules the analysts work with.": "Las comprueba con las mismas reglas que usan los analistas.", "If anything is off, AI looks into the related files and emails for more information and sends a proposed solution to the analyst.": "Si algo no cuadra, la IA busca más información en los archivos y emails relacionados y envía una propuesta de solución al analista.", "AI writes the letter, which is converted to PDF and attached to the final email for the stakeholders.": "La IA redacta la carta, que se convierte a PDF y se adjunta al email final para los destinatarios.", "A person reviews that everything is correct and clicks Send.": "Una persona revisa que todo esté correcto y pulsa Enviar.", "Month-end controls dashboard": "Dashboard de controles de cierre de mes", "40 hours": "40 horas", "saved every month, 1 hour per entity": "ahorradas cada mes, 1 hora por entidad", "Four validation checks had to be run by hand for 40 entities every month, under deadline pressure.": "Cada mes había que hacer a mano cuatro controles de validación para 40 entidades, con la presión de la fecha límite.", "Folders": "Carpetas", "Monthly reports, 40 entities": "Informes mensuales, 40 entidades", "Combine and tag by entity": "Une y etiqueta por entidad", "Run 4 checks": "Ejecuta 4 controles", "Dashboard": "Dashboard", "Review exceptions by entity": "Revisión de excepciones por entidad", "Reports from every entity are combined automatically on one dashboard.": "Los informes de todas las entidades se unen automáticamente en un solo dashboard.", "The four checks run for every entity at once. If something is off, the dashboard shows it.": "Los cuatro controles se ejecutan a la vez para todas las entidades. Si algo no cuadra, el dashboard lo muestra.", "A filter for every entity lets you review the exceptions one by one.": "Un filtro por entidad permite revisar las excepciones una a una.", "SAP invoice processing and approvals": "Gestión y aprobación de facturas en SAP", "16 hours": "16 horas", "Every week, open invoices had to be exported from SAP, sorted by hand, compared with last week's list and chased with individual emails to each person responsible.": "Cada semana había que exportar de SAP las facturas pendientes, clasificarlas a mano, compararlas con la lista de la semana anterior y reclamarlas con emails individuales a cada responsable.", "Export weekly invoice report": "Exporta el informe semanal de facturas", "Business rules": "Reglas de negocio", "Sort into 6 categories": "Clasifica en 6 categorías", "Compare with last run": "Compara con la ejecución anterior", "Email drafts per owner": "Borradores de email por responsable", "Track follow-ups": "Seguimiento de reclamaciones", "A desktop flow opens SAP, runs the report and downloads the weekly export.": "Un flujo de escritorio abre SAP, ejecuta el informe y descarga la exportación semanal.", "Filters are applied to the downloaded Excel file, following the team's business rules.": "Se aplican filtros al Excel descargado, siguiendo las reglas de negocio del equipo.", "If an invoice was already sent, the flow detects it and sends a follow-up instead of a new email.": "Si una factura ya se había enviado, el flujo lo detecta y manda un recordatorio en lugar de un email nuevo.", "Status tracking shows which invoices are pending, chased or confirmed.": "El seguimiento muestra qué facturas están pendientes, reclamadas o confirmadas.", "Let's talk": "Hablemos", "I'm looking for roles in financial analysis where I can apply process improvement and automation, based in Madrid. I'm happy to run any of these flows live in an interview.": "Busco puestos de análisis financiero en Madrid donde pueda aplicar mejora de procesos y automatización. Puedo enseñar cualquiera de estos flujos en directo en una entrevista.", "Email me": "Escríbeme", "Demos use fictional data.": "Las demos usan datos ficticios.", "Automate your tasks and win back crucial time at month‑end.": "Automatiza tus tareas y recupera tiempo clave en el cierre de mes.", "40 letters a month.": "40 cartas al mes.", "8 people, 2 weeks, by hand.": "8 personas, 2 semanas, a mano.", "Now a workflow reads every file": "Ahora un flujo lee cada archivo", "and checks the rules.": "y aplica las reglas.", "AI drafts the letter.": "La IA redacta la carta.", "A person reviews and sends it.": "Una persona la revisa y la envía.", "Around 160 hours a month": "Unas 160 horas al mes", ", back to the team.": ", libres para el equipo.", "Scroll": "Desliza", "Sent": "Enviado", "Rules": "Reglas", "AI": "IA", "Reads every": "Lee cada", "file": "archivo", "Checks the": "Aplica las", "rules": "reglas", "Drafts the": "Redacta la", "letter": "carta", "Reviews and": "Revisa y", "sends": "envía"};
-  const ATTR = {"Main": "Principal", "Language": "Idioma", "Tools": "Herramientas", "Monthly risk letters: the problem and the solution, in 1 minute": "Cartas de riesgo mensuales: el problema y la solución, en minuto y medio", "Flow: risk letters": "Flujo: cartas de riesgo", "Month-end checks: the problem and the solution, in 1 minute": "Controles de cierre de mes: el problema y la solución, en 1 minuto", "Flow: controls dashboard": "Flujo: dashboard de controles", "Invoice follow-up: the problem and the solution, in 1 minute": "Seguimiento de facturas: el problema y la solución, en 1 minuto", "Flow: SAP invoices": "Flujo: facturas SAP", "A computer screen fills with spreadsheet after spreadsheet while the clock runs from morning into the night.": "Antes: personas enterradas en hojas de cálculo. Ahora: el trabajo pasa por un flujo automático y sale solo."};
+  const ATTR = {"An automated workflow runs step by step: a trigger starts it, data is read and checked, three branches run in parallel, and every step is completed without manual work.": "Un flujo automatizado avanza paso a paso: se activa solo, lee y comprueba los datos, ejecuta tres ramas a la vez y completa cada paso sin trabajo manual.", "Main": "Principal", "Language": "Idioma", "Tools": "Herramientas", "Monthly risk letters: the problem and the solution, in 1 minute": "Cartas de riesgo mensuales: el problema y la solución, en minuto y medio", "Flow: risk letters": "Flujo: cartas de riesgo", "Month-end checks: the problem and the solution, in 1 minute": "Controles de cierre de mes: el problema y la solución, en 1 minuto", "Flow: controls dashboard": "Flujo: dashboard de controles", "Invoice follow-up: the problem and the solution, in 1 minute": "Seguimiento de facturas: el problema y la solución, en 1 minuto", "Flow: SAP invoices": "Flujo: facturas SAP", "A computer screen fills with spreadsheet after spreadsheet while the clock runs from morning into the night.": "Antes: personas enterradas en hojas de cálculo. Ahora: el trabajo pasa por un flujo automático y sale solo."};
   const ES_VIDEOS = true;    /* set to true once the Spanish videos (ilg_es.mp4 …) are uploaded */
   const META = { en: { title: document.title }, es: { title: "Andrea Alarcón – Automatización financiera" } };
   const texts = [];

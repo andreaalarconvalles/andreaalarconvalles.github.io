@@ -446,8 +446,10 @@
       const [x, y0] = pos(k), [, , ic, title, sub] = NODES[k];
       const outer = mk("g", {}, gN);
       const g = mk("g", { transform: `translate(${x - W / 2} ${y0})` }, outer);
-      const glow = mk("rect", { x: -6, y: -6, width: W + 12, height: H + 12, rx: 22, fill: "url(#vfG)", opacity: 0, filter: "url(#vfBl)" }, g);
-      mk("rect", { width: W, height: H, rx: M.compact ? 26 : 16, fill: "#fff", stroke: "#E3E7EE", "stroke-width": M.compact ? 2.4 : 1.4, filter: "url(#vfSh)" }, g);
+      const glow = M.compact ? null : mk("rect", { x: -6, y: -6, width: W + 12, height: H + 12, rx: 22, fill: "url(#vfG)", opacity: 0, filter: "url(#vfBl)" }, g);
+      if (M.compact) mk("rect", { x: 3, y: 9, width: W - 6, height: H, rx: 26, fill: "#1B2550", opacity: .06 }, g);
+      const card = mk("rect", { width: W, height: H, rx: M.compact ? 26 : 16, fill: "#fff", stroke: "#E3E7EE", "stroke-width": M.compact ? 2.4 : 1.4 }, g);
+      if (!M.compact) card.setAttribute("filter", "url(#vfSh)");
       const ring = mk("rect", { x: -1, y: -1, width: W + 2, height: H + 2, rx: M.compact ? 27 : 17, fill: "none", stroke: "url(#vfG)", "stroke-width": M.compact ? 4 : 2.4, opacity: 0 }, g);
       const icon = mk("g", { transform: M.compact ? "translate(26 24) scale(1.45)" : "translate(16 20)" }, g); icon.innerHTML = ICON[ic];
       const t1 = mk("text", M.compact ? { x: 26, y: 132, "font-size": 31, "font-weight": 600, fill: "#15171C" } : { x: 72, y: 39, "font-size": 18, "font-weight": 600, fill: "#15171C" }, g); t1.textContent = title;
@@ -459,7 +461,7 @@
       mk("circle", { r: M.compact ? 18 : 11, fill: "#1F8F55", stroke: "#fff", "stroke-width": 2.5 }, ok);
       mk("path", { d: M.compact ? "m-7 .4 4.8 4.8 9.3-9.8" : "m-4.2 .2 2.9 2.9 5.6-5.9", fill: "none", stroke: "#fff", "stroke-width": M.compact ? 3.4 : 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, ok);
       const bar = mk("rect", { x: 16, y: H - 7, width: 0, height: M.compact ? 5 : 3, rx: 2, fill: "url(#vfG)" }, g);
-      nodes[k] = { outer, glow, ring, spin, spbg, ok, bar, x, y: y0 };
+      nodes[k] = { outer, glow, ring, spin, spbg, ok, bar, x, y: y0, last: null };
     }
     for (const [s, d, tag] of EDGES) {
       const a = nodes[s], b = nodes[d];
@@ -475,8 +477,9 @@
         mk("rect", { x: -26 * s2, y: -13 * s2, width: 52 * s2, height: 26 * s2, rx: 13 * s2, fill: "#fff", stroke: "#E2E6EE" }, label);
         const t = mk("text", { x: 0, y: 5 * s2, "text-anchor": "middle", "font-size": 13.5 * s2, "font-weight": 600, fill: tag === "true" ? "#1F8F55" : "#7C5CF0" }, label); t.textContent = tag; }
       const head = mk("circle", { r: M.compact ? 8 : 5.5, fill: "#3D63F2", opacity: 0 }, gP);
-      const halo = mk("circle", { r: M.compact ? 20 : 13, fill: "#3D63F2", opacity: 0, filter: "url(#vfPb)" }, gP);
-      edges.push({ s, d, base, on, L, label, head, halo });
+      const halo = M.compact ? mk("circle", { r: 16, fill: "#3D63F2", opacity: 0 }, gP) : mk("circle", { r: 13, fill: "#3D63F2", opacity: 0, filter: "url(#vfPb)" }, gP);
+      const pts = [...Array(81)].map((_, i) => { const q = base.getPointAtLength(L * i / 80); return [q.x, q.y]; });
+      edges.push({ s, d, base, on, L, label, head, halo, pts, last: -1 });
     }
   }
   function layout() { const m = host.clientWidth < 700 ? "compact" : "wide"; if (m !== mode) { mode = m; build(m); } }
@@ -487,12 +490,17 @@
     const at = y => (line - (r.top + y * sc)) / sc;          // how far the reading line has passed a point (in drawing units)
     const span = M.compact ? 230 : 150;                       // scroll distance (drawing units) to build one node
     for (const k in nodes) {
-      const n = nodes[k], u = reduce ? 9 : at(n.y) / span;     // 0 → appears, .45 → running, 1 → done
+      const n = nodes[k], uu = reduce ? 9 : at(n.y) / span;     // 0 → appears, .45 → running, 1 → done
+      const u = Math.round(C(uu, -.01, 1.01) * 400) / 400;
+      const running = u > .3 && u < 1;
+      if (u === n.last && !running) continue;
+      if (n.last !== null && !running && ((u <= -.01 && n.last <= -.01) || (u >= 1.01 && n.last >= 1.01))) { n.last = u; continue; }
+      n.last = u;
       const app = E(u / .35), run = C((u - .3) / .5), done = C((u - .8) / .2);
       n.outer.setAttribute("opacity", app.toFixed(3));
       n.outer.setAttribute("transform", `translate(0 ${((1 - app) * 26).toFixed(1)})`);
       n.ring.setAttribute("opacity", (C((u - .3) / .1) * (1 - done * .45)).toFixed(3));
-      n.glow.setAttribute("opacity", (C((u - .3) / .1) * (1 - done) * .28).toFixed(3));
+      if (n.glow) n.glow.setAttribute("opacity", (C((u - .3) / .1) * (1 - done) * .28).toFixed(3));
       const sp = C((u - .3) / .05) * (1 - done);
       n.spin.setAttribute("opacity", sp.toFixed(3)); n.spbg.setAttribute("opacity", sp.toFixed(3));
       n.spin.setAttribute("transform", `rotate(${(scrollY * 1.6) % 360})`);
@@ -504,14 +512,16 @@
     for (const e of edges) {
       const a = nodes[e.s], b = nodes[e.d];
       const from = a.y + M.H * .55, to = b.y;               // the arrow grows while the reading line moves between the two boxes
-      const u = reduce ? 1 : C((at(from) - span * .8) / Math.max(40, (to - from) + span * .1));
+      const u = Math.round((reduce ? 1 : C((at(from) - span * .8) / Math.max(40, (to - from) + span * .1))) * 500) / 500;
+      if (u === e.last) continue; e.last = u;
       e.on.setAttribute("opacity", u > 0 ? 1 : 0);
       if (u > .97) e.on.setAttribute("marker-end", "url(#vfA)"); else e.on.removeAttribute("marker-end");
       e.on.setAttribute("stroke-dasharray", `${(e.L * E(u)).toFixed(1)} ${e.L}`);
       if (e.label) e.label.setAttribute("opacity", C(u * 3).toFixed(3));
-      const p = e.base.getPointAtLength(e.L * E(u)), vis = u > 0 && u < 1 ? 1 : 0;
-      e.head.setAttribute("cx", p.x); e.head.setAttribute("cy", p.y); e.head.setAttribute("opacity", vis);
-      e.halo.setAttribute("cx", p.x); e.halo.setAttribute("cy", p.y); e.halo.setAttribute("opacity", vis * .45);
+      const f = E(u) * 80, i0 = Math.floor(f), i1 = Math.min(80, i0 + 1), w = f - i0;
+      const px = e.pts[i0][0] * (1 - w) + e.pts[i1][0] * w, py = e.pts[i0][1] * (1 - w) + e.pts[i1][1] * w, vis = u > 0 && u < 1 ? 1 : 0;
+      e.head.setAttribute("cx", px.toFixed(1)); e.head.setAttribute("cy", py.toFixed(1)); e.head.setAttribute("opacity", vis);
+      e.halo.setAttribute("cx", px.toFixed(1)); e.halo.setAttribute("cy", py.toFixed(1)); e.halo.setAttribute("opacity", vis * (M.compact ? .18 : .45));
     }
   }
   let ticking = false;

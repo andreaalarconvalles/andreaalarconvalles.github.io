@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andreaalarconvalles.github.io/">
 <meta property="og:title" content="Andrea Alarcón – Finance automation portfolio">
-<meta property="og:description" content="Three real finance automation projects, each with a one-minute video of the before and after. 350+ hours a month of manual work removed.">
+<meta property="og:description" content="Real finance automation projects, each with a one-minute video of the before and after. 350+ hours a month of manual work removed.">
 <meta property="og:image" content="https://andreaalarconvalles.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -19,149 +19,239 @@
 <meta name="twitter:image" content="https://andreaalarconvalles.github.io/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FFFFFF;
-    --tint: #F6F7F9;       /* soft section background */
-    --line: #E6E8EC;       /* hairlines */
+    --tint: #F6F7F9;
+    --line: #E6E8EC;
     --ink: #15171C;
     --muted: #5E6570;
-    --accent: #2C3E91;     /* deep indigo: links, active flow step */
-    --pass: #2F7D4F;       /* passed / in production */
-    --wait: #A8670F;       /* a person decides */
-    --ai: #6B4FBB;         /* AI drafts */
+    --accent: #2C3E91;
+    --accent-soft: #EEF1FA;
+    --pass: #2F7D4F;
+    --wait: #A8670F;
+    --ai: #6B4FBB;
     --sans: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3 { font-family: var(--sans); font-weight: 600; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h2.section { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 14px; }
+  p.intro { color: var(--muted); max-width: 40em; margin: 0 0 48px; font-size: 1.08rem; }
 
-  /* ---------- top bar: stays visible ---------- */
+  /* ---------- top bar ---------- */
   .topbar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.86); backdrop-filter: saturate(160%) blur(10px);
             -webkit-backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid var(--line); }
   .top { display: flex; justify-content: space-between; align-items: center; height: 64px; font-size: .95rem; }
   .top strong { font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+  .top nav { display: flex; align-items: center; }
   .top nav a { margin-left: 28px; color: var(--muted); text-decoration: none; }
   .top nav a:hover { color: var(--ink); }
-  .top nav { display: flex; align-items: center; }
   .lang { display: inline-flex; margin-left: 28px; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
   .lang button { font: 500 .8rem var(--sans); letter-spacing: .02em; border: 0; background: transparent; color: var(--muted); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
   .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .lang button:hover { color: var(--ink); }
-  .lang button[aria-pressed="true"]:hover { color: #fff; }
 
-  /* ---------- hero ---------- */
-  .hero p.lede { font-size: 1.22rem; line-height: 1.65; color: var(--muted); max-width: 36em; margin: 0 0 40px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 64px; }
+  /* ---------- buttons ---------- */
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { font: 500 .98rem var(--sans); padding: 13px 22px; border-radius: 999px; text-decoration: none; border: 1px solid var(--ink);
-         transition: background .2s, color .2s, border-color .2s; }
+         transition: background .2s, color .2s, border-color .2s; cursor: pointer; display: inline-block; }
   .btn.primary { background: var(--ink); color: #fff; }
   .btn.primary:hover { background: #2B2F37; }
   .btn.ghost { color: var(--ink); background: transparent; border-color: var(--line); }
   .btn.ghost:hover { border-color: var(--ink); }
 
-  /* ---------- is this your company? ---------- */
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 72px; align-items: center; padding: 80px 0 0; }
+  .hero h1 { font-size: clamp(2.1rem, 4.3vw, 3.4rem); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 44px; max-width: 14em; }
+  .stat { display: grid; grid-template-columns: auto 1fr; gap: 12px 32px; align-items: center; padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat .num { margin: 0; font-size: clamp(4.6rem, 10vw, 8rem); line-height: .9; font-weight: 700; letter-spacing: -.05em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat .what { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; max-width: 20em; }
+  .stat .aside { margin: 12px 0 0; font-style: italic; color: var(--muted); font-size: 1rem; }
+  .rest { padding: 44px 0 112px; max-width: 860px; }
+  .rest p.lede { font-size: 1.22rem; line-height: 1.65; color: var(--muted); max-width: 36em; margin: 0 0 36px; }
+
+  /* ---------- flip ID card ---------- */
+  .idcard { perspective: 1400px; }
+  .idcard .flip { position: relative; width: 100%; aspect-ratio: 5 / 7; cursor: pointer; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .idcard.flipped .flip { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 22px; overflow: hidden;
+          border: 1px solid var(--line); background: #fff; box-shadow: 0 1px 2px rgba(21,23,28,.06), 0 30px 60px -36px rgba(21,23,28,.35);
+          display: flex; flex-direction: column; }
+  .face.back { transform: rotateY(180deg); padding: 26px 26px 22px; font-size: .9rem; line-height: 1.5; }
+  .front .band { background: var(--accent); color: #fff; padding: 20px 24px 64px; position: relative; }
+  .front .band .org { font-size: .78rem; opacity: .8; display: flex; justify-content: space-between; }
+  .front .mono { position: absolute; left: 24px; bottom: -44px; width: 92px; height: 92px; border-radius: 20px; background: #fff; color: var(--accent);
+                 display: grid; place-items: center; font-weight: 700; font-size: 2.2rem; letter-spacing: -.04em; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .front .body { padding: 60px 24px 22px; display: flex; flex-direction: column; flex: 1; }
+  .front .name { margin: 0 0 6px; font-size: 1.55rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .front .role { color: var(--muted); margin: 0 0 18px; font-size: .95rem; line-height: 1.4; }
+  .front dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: .86rem; }
+  .front dt { color: var(--muted); }
+  .front dd { margin: 0; font-weight: 500; }
+  .front .open { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 500; color: var(--pass); }
+  .front .open::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pass); }
+  .face .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: .8rem; color: var(--muted); }
+  .face .foot .turn { margin-left: auto; color: var(--accent); font: 500 .85rem var(--sans); background: none; border: 1px solid #D9DEF0; border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+  .face .foot .turn:hover { border-color: var(--accent); }
+  .back h3 { font-size: .78rem; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .back ul { list-style: none; padding: 0; margin: 0 0 16px; }
+  .back li { padding: 2px 0; }
+  .back li span { color: var(--muted); }
+  .back .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+  .back .links a { text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; color: var(--ink); font-weight: 500; font-size: .85rem; }
+  .back .links a:hover { border-color: var(--ink); }
+  .back .links a.cv { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- fit ---------- */
   .fit { background: var(--tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 112px 0; }
   .fit .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 80px; align-items: start; }
   .fit h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 22px; }
   .fit p { font-size: 1.12rem; color: var(--muted); margin: 0 0 34px; max-width: 30em; }
-  .fit h3 { font-size: 1rem; font-weight: 600; margin: 0 0 8px; }
+  .fit h3 { font-size: 1rem; margin: 0 0 8px; }
   .fit ul { list-style: none; margin: 0 0 40px; padding: 0; }
   .fit ul:last-child { margin-bottom: 0; }
   .fit li { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; }
   .fit li b { flex: 0 0 auto; color: var(--pass); font-weight: 600; font-size: .95rem; }
 
-  /* ---------- projects ---------- */
-  .projects h2.section { font-size: clamp(1.9rem, 3.2vw, 2.6rem); letter-spacing: -.025em; margin: 120px 0 14px; }
-  .projects > .wrap > p.intro { color: var(--muted); max-width: 40em; margin: 0 0 56px; font-size: 1.08rem; }
-  .project > div, .contact > * { min-width: 0; }
-  .project { display: grid; grid-template-columns: 270px 1fr; gap: 64px; padding: 72px 0 88px; border-top: 1px solid var(--line); }
-  .project > div:first-child { position: sticky; top: 104px; align-self: start; }
-  .project h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; }
-  .where { color: var(--muted); font-size: .92rem; margin: 0 0 32px; }
-  .status { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; color: var(--pass); }
-  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pass); }
-  .impact { margin: 0 0 32px; }
-  .impact b { display: block; font-size: 2.6rem; line-height: 1; letter-spacing: -.035em; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
-  .impact span { color: var(--muted); font-size: .95rem; }
-  .stack { font-size: .85rem; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .stack li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--muted); }
-  .vid { margin: 0 0 40px; }
-  .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--tint);
-               box-shadow: 0 1px 2px rgba(21,23,28,.06), 0 24px 48px -28px rgba(21,23,28,.28); }
-  .problem { font-size: 1.08rem; color: var(--ink); margin: 0 0 32px; max-width: 44em; }
+  /* ---------- projects: filters + grid ---------- */
+  .projects { padding: 120px 0 40px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .filters button { font: 500 .9rem var(--sans); border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .filters button:hover { color: var(--ink); border-color: #C9CDD4; }
+  .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .filters button .n { opacity: .6; margin-left: 6px; font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card { position: relative; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 26px 26px 22px; display: flex; flex-direction: column;
+          transition: border-color .2s, box-shadow .2s; min-height: 270px; }
+  .card:hover { border-color: #C9CDD4; box-shadow: 0 24px 48px -32px rgba(21,23,28,.32); }
+  .card.featured { grid-column: span 2; background: var(--accent-soft); border-color: #D9DEF0; }
+  .card[hidden] { display: none; }
+  .card .cat { font-size: .8rem; color: var(--muted); margin: 0 0 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .card .cat .tag { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 1px 10px; }
+  .card .cat .live { color: var(--pass); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+  .card .cat .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pass); }
+  .card .cat .lab { color: var(--ai); font-weight: 500; }
+  .card h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; }
+  .card.featured h3 { font-size: 1.7rem; max-width: 16em; }
+  .card p.sum { color: var(--muted); margin: 0 0 22px; font-size: .98rem; max-width: 34em; }
+  .card .impact { margin: auto 0 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .card .impact b { font-size: 2.1rem; line-height: 1; letter-spacing: -.035em; font-weight: 600; }
+  .card.featured .impact b { font-size: 3rem; color: var(--accent); }
+  .card .impact span { color: var(--muted); font-size: .9rem; }
+  .card .open-btn { margin-top: 18px; align-self: flex-start; font: 500 .92rem var(--sans); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .card .open-btn::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
 
-  /* animated flow diagram */
-  .flow { list-style: none; margin: 0 0 14px; padding: 18px 14px; display: flex; align-items: stretch; gap: 0;
-          background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+  /* ---------- project detail dialog ---------- */
+  dialog.detail { width: min(980px, calc(100% - 32px)); max-height: calc(100% - 48px); border: 0; border-radius: 22px; padding: 0; color: var(--ink);
+                  box-shadow: 0 40px 80px -30px rgba(21,23,28,.45); }
+  dialog.detail::backdrop { background: rgba(21,23,28,.45); backdrop-filter: blur(3px); }
+  .detail .head { position: sticky; top: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); display: flex; justify-content: space-between;
+                  align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--line); z-index: 2; }
+  .detail .head h3 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.2; }
+  .detail .head p { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+  .detail .close { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 1.05rem; line-height: 1; color: var(--ink); }
+  .detail .close:hover { border-color: var(--ink); }
+  .detail .inner { padding: 28px; }
+  .vid { margin: 0 0 28px; }
+  .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--tint); }
+  .problem { font-size: 1.05rem; margin: 0 0 22px; max-width: 46em; }
+  .stack { font-size: .82rem; margin: 0 0 28px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .stack li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--muted); }
+
+  /* clickable flow */
+  .flowhint { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+  .flow { list-style: none; margin: 0; padding: 16px 14px; display: flex; align-items: stretch; background: #fff; border: 1px solid var(--line); border-radius: 14px 14px 0 0; overflow-x: auto; }
   .flow li { display: contents; }
-  .node { flex: 1 1 0; min-width: 84px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; background: #fff;
+  .node { flex: 1 1 0; min-width: 92px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; background: #fff; text-align: left; font: inherit; color: inherit; cursor: pointer;
           transition: border-color .25s, background .25s, box-shadow .25s; }
+  .node:hover { border-color: #9AA3B5; }
   .node .sys { display: block; font-size: .72rem; color: var(--muted); margin-bottom: 4px; }
-  .node .act { display: block; font-size: .86rem; font-weight: 500; line-height: 1.3; }
+  .node .act { display: block; font-size: .85rem; font-weight: 500; line-height: 1.3; }
   .node.person { border-style: dashed; border-color: var(--wait); }
   .node.ai { border-color: var(--ai); }
-  .node.lit { border-color: var(--accent); background: #EEF1FA; box-shadow: 0 0 0 3px rgba(44,62,145,.10); }
+  .node.lit { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px rgba(44,62,145,.10); }
   .node.person.lit { border-color: var(--wait); background: #FBF4E8; box-shadow: 0 0 0 3px rgba(168,103,15,.12); }
-  .wire { flex: 0 0 24px; position: relative; align-self: center; height: 1px; background: #C9CDD4; }
+  .node.ai.lit { border-color: var(--ai); background: #F3EFFB; box-shadow: 0 0 0 3px rgba(107,79,187,.12); }
+  .wire { flex: 0 0 22px; position: relative; align-self: center; height: 1px; background: #C9CDD4; }
   .wire::after { content: ""; position: absolute; right: -1px; top: -4px; border: 4.5px solid transparent; border-left-color: #C9CDD4; border-right: 0; }
-  .doc { position: absolute; left: 0; top: -6px; width: 10px; height: 13px; background: var(--accent); border-radius: 2px; opacity: 0; }
-  .legend { font-size: .8rem; color: var(--muted); margin: 0 0 32px; }
+  .caption { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; background: var(--tint); padding: 16px 18px; min-height: 84px;
+             display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; }
+  .caption .k { grid-row: 1 / span 9; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; font-size: .95rem; padding-top: 1px; }
+  .caption p { margin: 0; font-size: .98rem; grid-column: 2; }
+  .caption p[hidden] { display: none; }
+  .legend { font-size: .8rem; color: var(--muted); margin: 12px 0 0; }
   .legend i { display: inline-block; width: 14px; height: 10px; border: 1px dashed var(--wait); border-radius: 3px; margin: 0 5px -1px 0; }
   .legend i.ai { border: 1px solid var(--ai); margin-left: 16px; }
-  .steps { margin: 0; padding-left: 1.4em; max-width: 46em; color: var(--ink); }
-  .steps li { margin-bottom: 10px; padding-left: 6px; }
-  .steps li::marker { font-weight: 600; color: var(--muted); font-size: .9em; }
 
-  /* ---------- hero: headline + the 350+ hours ---------- */
-  .hero { padding: 88px 0 0; }
-  .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 56px; max-width: 15em; }
-  .stat { display: grid; grid-template-columns: auto 1fr; gap: 12px 36px; align-items: center; padding: 36px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .stat .num { margin: 0; font-size: clamp(5rem, 12vw, 9rem); line-height: .9; font-weight: 700; letter-spacing: -.05em; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .stat .what { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.35; font-weight: 600; color: var(--ink); letter-spacing: -.01em; max-width: 22em; }
-  .stat .aside { margin: 14px 0 0; font-style: italic; color: var(--muted); font-size: 1rem; }
-  @media (max-width: 640px) { .hero { padding: 48px 0 0; } .hero h1 { margin-bottom: 36px; } .stat { grid-template-columns: 1fr; padding: 28px 0; } }
-  .rest { padding: 48px 0 120px; max-width: 860px; }
-  .rest p.lede { font-size: 1.22rem; line-height: 1.65; color: var(--muted); max-width: 36em; margin: 0 0 40px; }
-  @media (max-width: 640px) {
-        .rest { padding: 24px 0 72px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    }
+  /* ---------- desk game ---------- */
+  .desk { padding: 96px 0 40px; }
+  .desk .layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .scene { border: 1px solid var(--line); border-radius: 20px; background: var(--tint); overflow: hidden; }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .hit { cursor: pointer; outline: none; }
+  .hit .halo { fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0; transition: opacity .2s; }
+  .hit:hover .halo, .hit:focus-visible .halo { opacity: .55; }
+  .hit.found .halo { opacity: 1; stroke: var(--pass); }
+  .hit .tick { opacity: 0; transition: opacity .25s; }
+  .hit.found .tick { opacity: 1; }
+  .score { display: flex; align-items: baseline; gap: 10px; margin: 0 0 18px; }
+  .score b { font-size: 3rem; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .score span { color: var(--muted); }
+  .bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 0 0 24px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--pass); transition: width .4s; }
+  .log { list-style: none; margin: 0; padding: 0; }
+  .log li { border-top: 1px solid var(--line); padding: 12px 0; font-size: .95rem; }
+  .log li[hidden] { display: none; }
+  .log li b { display: block; font-weight: 600; }
+  .log li span { color: var(--muted); }
+  .log li a { font-size: .88rem; }
+  .msg { margin: 0 0 20px; padding: 12px 14px; border-radius: 12px; background: #FBF4E8; color: #6E450B; font-size: .92rem; }
+  .msg[hidden] { display: none; }
+  .msg.done { background: #E9F4EE; color: #1E5434; }
+  .reset { font: 500 .88rem var(--sans); color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; margin-top: 14px; }
+  .reset[hidden] { display: none; }
 
   /* ---------- contact ---------- */
-  .contact { border-top: 1px solid var(--line); padding: 96px 0 120px; display: grid; grid-template-columns: 270px 1fr; gap: 64px; }
+  .contact { border-top: 1px solid var(--line); margin-top: 96px; padding: 96px 0 120px; display: grid; grid-template-columns: 270px 1fr; gap: 64px; }
+  .contact > * { min-width: 0; }
   .contact h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); letter-spacing: -.025em; margin: 0; line-height: 1.15; }
   .contact p { margin: 0 0 30px; max-width: 38em; font-size: 1.08rem; color: var(--muted); }
   .contact .actions { margin-bottom: 40px; }
   .fine { font-size: .82rem; color: var(--muted); }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 920px) {
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 48px; }
+    .idcard { max-width: 360px; width: 100%; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .desk .layout { grid-template-columns: 1fr; gap: 32px; }
     .fit { padding: 80px 0; }
     .fit .wrap { grid-template-columns: 1fr; gap: 40px; }
-    .project, .contact { grid-template-columns: 1fr; gap: 28px; }
-    .project > div:first-child { position: static; }
-    .projects h2.section { margin-top: 88px; }
+    .contact { grid-template-columns: 1fr; gap: 28px; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
+    .hero { padding-top: 44px; }
+    .stat { grid-template-columns: 1fr; padding: 26px 0; }
     .top nav a { margin-left: 16px; }
     .lang { margin-left: 14px; }
-    .actions { margin-bottom: 44px; }
-    .project { padding: 56px 0 64px; }
+    .grid { grid-template-columns: 1fr; }
+    .card.featured { grid-column: auto; }
+    .projects { padding-top: 80px; }
+    .detail .inner { padding: 20px; }
+    .detail .head { padding: 14px 20px; }
     .flow { flex-direction: column; overflow: visible; }
-    .wire { flex: 0 0 22px; width: 1px; height: auto; align-self: center; }
+    .wire { flex: 0 0 18px; width: 1px; height: auto; align-self: center; }
     .wire::after { right: -4px; top: auto; bottom: -1px; border: 4.5px solid transparent; border-top-color: #C9CDD4; border-bottom: 0; }
-    .doc { left: -5px; top: 0; }
     .node { min-width: 0; }
   }
-  @media (max-width: 480px) { .top nav a { display: none; } }
+  @media (max-width: 560px) { .top nav a { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
@@ -174,6 +264,7 @@
     <strong>Andrea Alarcón</strong>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
+      <a href="#desk">Month-end desk</a>
       <a href="#contact">Contact</a>
       <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></span>
     </nav>
@@ -182,21 +273,64 @@
 
 <div class="wrap">
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">Automate your tasks and win back crucial time at month&#8209;end.</h1>
-    <div class="stat">
-      <p class="num" aria-label="350+">350+</p>
-      <div>
-        <p class="what">hours a month of manual work removed by automations at Mercedes&#8209;Benz Financial Services.</p>
-        <p class="aside">Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.</p>
+    <div>
+      <h1 id="hero-title">Automate your tasks and win back crucial time at month&#8209;end.</h1>
+      <div class="stat">
+        <p class="num" aria-label="350+">350+</p>
+        <div>
+          <p class="what">hours a month of manual work removed by automations at Mercedes&#8209;Benz Financial Services.</p>
+          <p class="aside">Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- flip ID card -->
+    <div class="idcard" id="about">
+      <div class="flip">
+        <div class="face front">
+          <div class="band"><span class="org"><span>Finance automation</span><span>ID 2026</span></span><span class="mono" aria-hidden="true">AA</span></div>
+          <div class="body">
+            <p class="name">Andrea Alarcón</p>
+            <p class="role">Senior Financial Analyst &amp; Hub Coordinator, Mercedes&#8209;Benz Financial Services</p>
+            <dl>
+              <dt>Focus</dt><dd>Automation, ALM, month-end</dd>
+              <dt>Tools</dt><dd>Power Automate, Power BI, Python</dd>
+              <dt>Based in</dt><dd>Madrid, open to relocation</dd>
+            </dl>
+            <div class="foot"><button type="button" class="turn" aria-label="Flip the card to see education, languages and contact">Flip ↻</button></div>
+          </div>
+        </div>
+        <div class="face back">
+          <h3>Education</h3>
+          <ul>
+            <li>Master's in Business Analytics &amp; AI <span>IE Business School, 2026, top 10%</span></li>
+            <li>Bachelor of Business Management, Finance <span>Carlos III University, 2020</span></li>
+          </ul>
+          <h3>Languages</h3>
+          <ul>
+            <li>Spanish <span>native</span></li>
+            <li>English <span>fluent</span></li>
+            <li>Italian <span>conversational</span></li>
+          </ul>
+          <h3>Get in touch</h3>
+          <div class="links">
+            <a class="cv" href="Andrea_Alarcon_CV_EN.pdf" data-href-es="Andrea_Alarcon_CV_ES.pdf" target="_blank" rel="noopener">Download CV</a>
+            <a href="mailto:alarconvalles.andrea@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/andreaalarconvalles/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/andreaalarconvalles" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="foot"><span>alarconvalles.andrea@gmail.com</span><button type="button" class="turn" aria-label="Flip the card back">Flip ↻</button></div>
+        </div>
       </div>
     </div>
   </section>
+
   <section class="rest">
-      <p class="lede">I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.</p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">See the projects</a>
-        <a class="btn ghost" href="mailto:alarconvalles.andrea@gmail.com">Get in touch</a>
-      </div>
+    <p class="lede">I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">See the projects</a>
+      <a class="btn ghost" href="mailto:alarconvalles.andrea@gmail.com">Get in touch</a>
+    </div>
   </section>
 </div>
 
@@ -205,7 +339,7 @@
     <div>
       <h2 id="fit-title">Is there a process your team does every month, always in the same way?</h2>
       <p>Then it can probably run by itself. I find those processes and look for the best way to improve or automate them. People always make the final decision when needed.</p>
-      <a class="btn light" href="mailto:alarconvalles.andrea@gmail.com">Tell me about your processes</a>
+      <a class="btn ghost" href="mailto:alarconvalles.andrea@gmail.com">Tell me about your processes</a>
     </div>
     <div>
       <h3>A process can be automated if:</h3>
@@ -215,7 +349,7 @@
         <li><b aria-hidden="true">✓</b>Someone cross-checks, filters or adjusts figures between files, always following the same logic</li>
       </ul>
       <h3>What your team gets:</h3>
-      <ul class="gets">
+      <ul>
         <li><b aria-hidden="true">✓</b>Hours back every month, when time matters most</li>
         <li><b aria-hidden="true">✓</b>Every decision made by the flow or by AI is recorded and can be reverted</li>
         <li><b aria-hidden="true">✓</b>Exceptions are reviewed by a person when needed</li>
@@ -228,110 +362,260 @@
 <section class="projects" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
     <h2 class="section" id="projects-title">Projects</h2>
-    <p class="intro">Built for real month-end work. Each project has a short video of the before and after, from complex projects that involve several systems and analysis to simple day-to-day tasks.</p>
+    <p class="intro">Built for real month-end work. Open a project to watch the one-minute before and after, and click through each step of the flow.</p>
 
-    <!-- Project 1 -->
-    <article class="project" aria-labelledby="p1">
-      <div>
-        <h3 id="p1">Interest and liquidity risk letters</h3>
-        <p class="where">Mercedes-Benz Financial Services<br><span class="status">In production</span></p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All<span class="n"></span></button>
+      <button type="button" data-f="auto" aria-pressed="false">Automation &amp; AI<span class="n"></span></button>
+      <button type="button" data-f="bi" aria-pressed="false">Reporting &amp; BI<span class="n"></span></button>
+      <button type="button" data-f="data" aria-pressed="false">Data &amp; ML<span class="n"></span></button>
+    </div>
+
+    <div class="grid">
+      <article class="card featured" data-cat="auto">
+        <p class="cat"><span class="tag">Automation &amp; AI</span><span class="live">In production</span></p>
+        <h3>Interest and liquidity risk letters</h3>
+        <p class="sum">40 risk letters a month, once written by 8 people over 2 weeks. Now a workflow checks every file, AI drafts each letter and an analyst reviews and sends it.</p>
         <p class="impact"><b>160 hours</b><span>saved every month</span></p>
-        <ul class="stack" aria-label="Tools">
-          <li>Power Automate</li><li>Office Scripts</li><li>AI Builder</li><li>Teams</li><li>SharePoint</li><li>Outlook</li>
-        </ul>
-      </div>
-      <div>
-        <figure class="vid"><video data-v="ilg" src="ilg.mp4?v=3" poster="ilg.jpg?v=3" controls playsinline preload="none" aria-label="Monthly risk letters: the problem and the solution, in 1 minute"></video></figure>
-        <p class="problem">Every month the team prepares a risk letter for each of the 40 companies in the group. Analysts opened dozens of spreadsheets, cross-checked numbers between files and wrote each letter with the results: 8 people, 2 weeks a month, working towards a deadline.</p>
-        <ol class="flow" aria-label="Flow: risk letters">
-          <li><span class="node"><span class="sys">Excel</span><span class="act">Read every file</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">Office Script</span><span class="act">Check the analysts' rules</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node ai"><span class="sys">AI Builder</span><span class="act">Look into what's off, propose a fix</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node ai"><span class="sys">AI Builder</span><span class="act">Write the letter</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">PDF + Outlook</span><span class="act">Attach it to the email</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node person"><span class="sys">Analyst</span><span class="act">Review and click Send</span></span></li>
-        </ol>
-        <p class="legend"><i></i>a person decides <i class="ai"></i>AI drafts, a person reviews</p>
-        <ol class="steps">
-          <li>The workflow reads the numbers from every Excel file involved, for every company.</li>
-          <li>It checks them against the same rules the analysts work with.</li>
-          <li>If anything is off, AI looks into the related files and emails for more information and sends a proposed solution to the analyst.</li>
-          <li>AI writes the letter, which is converted to PDF and attached to the final email for the stakeholders.</li>
-          <li>A person reviews that everything is correct and clicks Send.</li>
-        </ol>
-      </div>
-    </article>
+        <button type="button" class="open-btn" data-open="d-ilg">Open the project</button>
+      </article>
 
-    <!-- Project 2 -->
-    <article class="project" aria-labelledby="p2">
-      <div>
-        <h3 id="p2">Month-end controls dashboard</h3>
-        <p class="where">Mercedes-Benz Financial Services<br><span class="status">In production</span></p>
-        <p class="impact"><b>40 hours</b><span>saved every month, 1 hour per entity</span></p>
-        <ul class="stack" aria-label="Tools">
-          <li>Power BI</li><li>Power Query</li><li>Excel</li>
-        </ul>
-      </div>
-      <div>
-        <figure class="vid"><video data-v="pbi" src="pbi.mp4?v=3" poster="pbi.jpg?v=3" controls playsinline preload="none" aria-label="Month-end checks: the problem and the solution, in 1 minute"></video></figure>
-        <p class="problem">Four validation checks had to be run by hand for 40 entities every month, under deadline pressure.</p>
-        <ol class="flow" aria-label="Flow: controls dashboard">
-          <li><span class="node"><span class="sys">Folders</span><span class="act">Monthly reports, 40 entities</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">Power Query</span><span class="act">Combine and tag by entity</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">Power BI</span><span class="act">Run 4 checks</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node person"><span class="sys">Dashboard</span><span class="act">Review exceptions by entity</span></span></li>
-        </ol>
-        <p class="legend"><i></i>a person decides <i class="ai"></i>AI drafts, a person reviews</p>
-        <ol class="steps">
-          <li>Reports from every entity are combined automatically on one dashboard.</li>
-          <li>The four checks run for every entity at once. If something is off, the dashboard shows it.</li>
-          <li>A filter for every entity lets you review the exceptions one by one.</li>
-        </ol>
-      </div>
-    </article>
+      <article class="card" data-cat="bi">
+        <p class="cat"><span class="tag">Reporting &amp; BI</span><span class="live">In production</span></p>
+        <h3>Month-end controls dashboard</h3>
+        <p class="sum">Four validation checks for 40 entities, run at once instead of by hand.</p>
+        <p class="impact"><b>40 hours</b><span>saved every month</span></p>
+        <button type="button" class="open-btn" data-open="d-pbi">Open the project</button>
+      </article>
 
-    <!-- Project 3 -->
-    <article class="project" aria-labelledby="p3">
-      <div>
-        <h3 id="p3">SAP invoice processing and approvals</h3>
-        <p class="where">Mercedes-Benz Financial Services<br><span class="status">In production</span></p>
+      <article class="card" data-cat="auto">
+        <p class="cat"><span class="tag">Automation &amp; AI</span><span class="live">In production</span></p>
+        <h3>SAP invoice processing and approvals</h3>
+        <p class="sum">Weekly SAP export sorted by business rules, with chaser emails drafted per owner.</p>
         <p class="impact"><b>16 hours</b><span>saved every month</span></p>
-        <ul class="stack" aria-label="Tools">
-          <li>Power Automate Desktop</li><li>SAP GUI</li><li>Excel</li><li>Outlook</li>
-        </ul>
-      </div>
-      <div>
-        <figure class="vid"><video data-v="sap" src="sap.mp4?v=3" poster="sap.jpg?v=3" controls playsinline preload="none" aria-label="Invoice follow-up: the problem and the solution, in 1 minute"></video></figure>
-        <p class="problem">Every week, open invoices had to be exported from SAP, sorted by hand, compared with last week's list and chased with individual emails to each person responsible.</p>
-        <ol class="flow" aria-label="Flow: SAP invoices">
-          <li><span class="node"><span class="sys">SAP GUI</span><span class="act">Export weekly invoice report</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">Business rules</span><span class="act">Sort into 6 categories</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">Excel</span><span class="act">Compare with last run</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">Outlook</span><span class="act">Email drafts per owner</span></span></li>
-          <li><span class="wire"><span class="doc"></span></span></li>
-          <li><span class="node"><span class="sys">Excel</span><span class="act">Track follow-ups</span></span></li>
-        </ol>
-        <p class="legend"><i></i>a person decides <i class="ai"></i>AI drafts, a person reviews</p>
-        <ol class="steps">
-          <li>A desktop flow opens SAP, runs the report and downloads the weekly export.</li>
-          <li>Filters are applied to the downloaded Excel file, following the team's business rules.</li>
-          <li>If an invoice was already sent, the flow detects it and sends a follow-up instead of a new email.</li>
-          <li>Status tracking shows which invoices are pending, chased or confirmed.</li>
-        </ol>
-      </div>
-    </article>
+        <button type="button" class="open-btn" data-open="d-sap">Open the project</button>
+      </article>
 
+      <article class="card" data-cat="data">
+        <p class="cat"><span class="tag">Data &amp; ML</span><span class="lab">Lab</span></p>
+        <h3>Month-end controls on a lakehouse</h3>
+        <p class="sum">The same month-end checks rebuilt in Databricks and Microsoft Fabric notebooks, with Delta tables and Spark SQL, on fictional data.</p>
+        <p class="impact"><b>2</b><span>notebooks: Databricks and Fabric</span></p>
+        <a class="open-btn" href="https://github.com/andreaalarconvalles" target="_blank" rel="noopener">See it on GitHub</a>
+      </article>
+
+      <article class="card" data-cat="data">
+        <p class="cat"><span class="tag">Data &amp; ML</span><span class="lab">IE × KPMG capstone</span></p>
+        <h3>Pricing model with machine learning</h3>
+        <p class="sum">Team capstone with KPMG for the Master's in Business Analytics &amp; AI. My part: the XGBoost pricing model.</p>
+        <p class="impact"><b>XGBoost</b><span>Python</span></p>
+        <a class="open-btn" href="https://github.com/andreaalarconvalles" target="_blank" rel="noopener">See it on GitHub</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== project details (dialogs) ===== -->
+<dialog class="detail" id="d-ilg" aria-labelledby="t-ilg">
+  <div class="head"><div><h3 id="t-ilg">Interest and liquidity risk letters</h3><p>Mercedes-Benz Financial Services · <span>160 hours</span> <span>saved every month</span></p></div><button type="button" class="close" aria-label="Close">✕</button></div>
+  <div class="inner">
+    <figure class="vid"><video data-v="ilg" src="ilg.mp4?v=3" poster="ilg.jpg?v=3" controls playsinline preload="none" aria-label="Monthly risk letters: the problem and the solution, in 1 minute"></video></figure>
+    <p class="problem">Every month the team prepares a risk letter for each of the 40 companies in the group. Analysts opened dozens of spreadsheets, cross-checked numbers between files and wrote each letter with the results: 8 people, 2 weeks a month, working towards a deadline.</p>
+    <ul class="stack" aria-label="Tools"><li>Power Automate</li><li>Office Scripts</li><li>AI Builder</li><li>Teams</li><li>SharePoint</li><li>Outlook</li></ul>
+    <p class="flowhint">Click any step to see what happens there.</p>
+    <ol class="flow" aria-label="Flow: risk letters">
+      <li><button type="button" class="node"><span class="sys">Excel</span><span class="act">Read every file</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">Office Script</span><span class="act">Check the analysts' rules</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node ai"><span class="sys">AI Builder</span><span class="act">Look into what's off, propose a fix</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node ai"><span class="sys">AI Builder</span><span class="act">Write the letter</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">PDF + Outlook</span><span class="act">Attach it to the email</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node person"><span class="sys">Analyst</span><span class="act">Review and click Send</span></button></li>
+    </ol>
+    <div class="caption" aria-live="polite"><span class="k">1</span>
+      <p>The workflow reads the numbers from every Excel file involved, for each of the 40 companies.</p>
+      <p hidden>Office Scripts check each figure against the same tolerance rules the analysts work with.</p>
+      <p hidden>If anything is off, AI looks into the related files and emails and sends the analyst a proposed fix.</p>
+      <p hidden>AI writes the letter with the results and the commentary on what changed.</p>
+      <p hidden>The letter is converted to PDF and attached to the email for the stakeholders.</p>
+      <p hidden>A person checks that everything is correct and clicks Send. Nothing leaves without a review.</p>
+    </div>
+    <p class="legend"><i></i>a person decides <i class="ai"></i>AI drafts, a person reviews</p>
+  </div>
+</dialog>
+
+<dialog class="detail" id="d-pbi" aria-labelledby="t-pbi">
+  <div class="head"><div><h3 id="t-pbi">Month-end controls dashboard</h3><p>Mercedes-Benz Financial Services · <span>40 hours</span> <span>saved every month, 1 hour per entity</span></p></div><button type="button" class="close" aria-label="Close">✕</button></div>
+  <div class="inner">
+    <figure class="vid"><video data-v="pbi" src="pbi.mp4?v=3" poster="pbi.jpg?v=3" controls playsinline preload="none" aria-label="Month-end checks: the problem and the solution, in 1 minute"></video></figure>
+    <p class="problem">Four validation checks had to be run by hand for 40 entities every month, under deadline pressure.</p>
+    <ul class="stack" aria-label="Tools"><li>Power BI</li><li>Power Query</li><li>Excel</li></ul>
+    <p class="flowhint">Click any step to see what happens there.</p>
+    <ol class="flow" aria-label="Flow: controls dashboard">
+      <li><button type="button" class="node"><span class="sys">Folders</span><span class="act">Monthly reports, 40 entities</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">Power Query</span><span class="act">Combine and tag by entity</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">Power BI</span><span class="act">Run 4 checks</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node person"><span class="sys">Dashboard</span><span class="act">Review exceptions by entity</span></button></li>
+    </ol>
+    <div class="caption" aria-live="polite"><span class="k">1</span>
+      <p>Each entity's monthly report lands in a folder: 40 reports every month.</p>
+      <p hidden>Power Query combines them into one table and tags every row with its entity.</p>
+      <p hidden>The four validation checks run for every entity at once. If something is off, the dashboard shows it.</p>
+      <p hidden>A filter for every entity lets a person review the exceptions one by one.</p>
+    </div>
+    <p class="legend"><i></i>a person decides <i class="ai"></i>AI drafts, a person reviews</p>
+  </div>
+</dialog>
+
+<dialog class="detail" id="d-sap" aria-labelledby="t-sap">
+  <div class="head"><div><h3 id="t-sap">SAP invoice processing and approvals</h3><p>Mercedes-Benz Financial Services · <span>16 hours</span> <span>saved every month</span></p></div><button type="button" class="close" aria-label="Close">✕</button></div>
+  <div class="inner">
+    <figure class="vid"><video data-v="sap" src="sap.mp4?v=3" poster="sap.jpg?v=3" controls playsinline preload="none" aria-label="Invoice follow-up: the problem and the solution, in 1 minute"></video></figure>
+    <p class="problem">Every week, open invoices had to be exported from SAP, sorted by hand, compared with last week's list and chased with individual emails to each person responsible.</p>
+    <ul class="stack" aria-label="Tools"><li>Power Automate Desktop</li><li>SAP GUI</li><li>Excel</li><li>Outlook</li></ul>
+    <p class="flowhint">Click any step to see what happens there.</p>
+    <ol class="flow" aria-label="Flow: SAP invoices">
+      <li><button type="button" class="node"><span class="sys">SAP GUI</span><span class="act">Export weekly invoice report</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">Business rules</span><span class="act">Sort into 6 categories</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">Excel</span><span class="act">Compare with last run</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">Outlook</span><span class="act">Email drafts per owner</span></button></li>
+      <li><span class="wire"></span></li>
+      <li><button type="button" class="node"><span class="sys">Excel</span><span class="act">Track follow-ups</span></button></li>
+    </ol>
+    <div class="caption" aria-live="polite"><span class="k">1</span>
+      <p>A desktop flow opens SAP, runs the report and downloads the weekly export.</p>
+      <p hidden>Filters are applied to the downloaded Excel file, following the team's business rules.</p>
+      <p hidden>If an invoice was already sent, the flow detects it and sends a follow-up instead of a new email.</p>
+      <p hidden>Outlook drafts one email per person responsible, with their invoices listed.</p>
+      <p hidden>Status tracking shows which invoices are pending, chased or confirmed.</p>
+    </div>
+    <p class="legend"><i></i>a person decides <i class="ai"></i>AI drafts, a person reviews</p>
+  </div>
+</dialog>
+
+<!-- ===== desk game ===== -->
+<section class="desk" id="desk" aria-labelledby="desk-title">
+  <div class="wrap">
+    <h2 class="section" id="desk-title">A month-end desk, before automation</h2>
+    <p class="intro">Five things on this desk now run on their own. Can you find them?</p>
+    <div class="layout">
+      <div class="scene">
+        <svg viewBox="0 0 800 520" role="group" aria-label="Illustration of a month-end desk with hidden items">
+          <rect width="800" height="520" fill="#F6F7F9"/>
+          <rect x="580" y="36" width="180" height="150" rx="10" fill="#fff" stroke="#E6E8EC" stroke-width="2"/>
+          <path d="M580 128 Q620 96 660 120 T760 104 V186 H580 Z" fill="#DCE1F2"/>
+          <circle cx="722" cy="72" r="14" fill="#2C3E91" opacity=".9"/>
+          <line x1="670" y1="36" x2="670" y2="186" stroke="#E6E8EC" stroke-width="2"/>
+          <rect x="0" y="372" width="800" height="148" fill="#E9EBF0"/>
+          <rect x="0" y="366" width="800" height="12" fill="#D5D9E1"/>
+
+          <g class="hit" tabindex="0" role="button" data-k="clock" aria-label="Wall clock">
+            <circle cx="90" cy="96" r="52" fill="#fff" stroke="#15171C" stroke-width="3"/>
+            <g fill="#5E6570"><circle cx="90" cy="54" r="3"/><circle cx="132" cy="96" r="3"/><circle cx="90" cy="138" r="3"/><circle cx="48" cy="96" r="3"/></g>
+            <line x1="90" y1="96" x2="86" y2="72" stroke="#15171C" stroke-width="4" stroke-linecap="round"/>
+            <line x1="90" y1="96" x2="59" y2="114" stroke="#A8670F" stroke-width="3" stroke-linecap="round"/>
+            <text x="90" y="174" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="15" fill="#5E6570">23:40</text>
+            <circle class="halo" cx="90" cy="104" r="78"/>
+            <g class="tick"><circle cx="142" cy="46" r="14" fill="#2F7D4F"/><path d="M135 46 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/></g>
+          </g>
+
+          <g class="hit" tabindex="0" role="button" data-k="sheets" aria-label="Computer screen full of spreadsheets">
+            <rect x="236" y="130" width="300" height="196" rx="12" fill="#15171C"/>
+            <rect x="248" y="142" width="276" height="172" rx="4" fill="#fff"/>
+            <rect x="248" y="142" width="276" height="20" fill="#EEF1FA"/>
+            <g stroke="#E6E8EC" stroke-width="1.5">
+              <line x1="248" y1="182" x2="524" y2="182"/><line x1="248" y1="202" x2="524" y2="202"/><line x1="248" y1="222" x2="524" y2="222"/><line x1="248" y1="242" x2="524" y2="242"/><line x1="248" y1="262" x2="524" y2="262"/><line x1="248" y1="282" x2="524" y2="282"/>
+              <line x1="302" y1="142" x2="302" y2="296"/><line x1="358" y1="142" x2="358" y2="296"/><line x1="414" y1="142" x2="414" y2="296"/><line x1="470" y1="142" x2="470" y2="296"/>
+            </g>
+            <rect x="360" y="224" width="52" height="16" fill="#F7D9D9"/>
+            <g fill="#5E6570" font-family="Schibsted Grotesk, sans-serif" font-size="11"><text x="254" y="156">Entity</text><text x="308" y="156">Gap</text><text x="364" y="156">NII</text><text x="420" y="156">Limit</text><text x="476" y="156">Check</text></g>
+            <g><rect x="252" y="298" width="34" height="13" rx="2" fill="#EEF1FA"/><rect x="290" y="298" width="34" height="13" rx="2" fill="#EEF1FA"/><rect x="328" y="298" width="34" height="13" rx="2" fill="#EEF1FA"/><text x="370" y="309" font-family="Schibsted Grotesk, sans-serif" font-size="10" fill="#5E6570">+37 files</text></g>
+            <rect x="356" y="326" width="60" height="34" fill="#15171C"/>
+            <rect x="326" y="356" width="120" height="12" rx="3" fill="#15171C"/>
+            <rect class="halo" x="226" y="120" width="320" height="256" rx="18"/>
+            <g class="tick"><circle cx="538" cy="126" r="14" fill="#2F7D4F"/><path d="M531 126 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/></g>
+          </g>
+
+          <g class="hit" tabindex="0" role="button" data-k="note" aria-label="Sticky note">
+            <g transform="rotate(6 580 260)">
+              <rect x="542" y="222" width="80" height="74" fill="#FBE3A6"/>
+              <g fill="#6E450B" font-family="Schibsted Grotesk, sans-serif" font-size="11"><text x="550" y="244">check</text><text x="550" y="260">entity 27</text><text x="550" y="276">again!!</text></g>
+            </g>
+            <rect class="halo" x="530" y="210" width="104" height="100" rx="10"/>
+            <g class="tick"><circle cx="630" cy="214" r="14" fill="#2F7D4F"/><path d="M623 214 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/></g>
+          </g>
+
+          <g class="hit" tabindex="0" role="button" data-k="papers" aria-label="Stack of printed letters">
+            <g fill="#fff" stroke="#C9CDD4" stroke-width="1.5">
+              <rect x="40" y="420" width="140" height="22" rx="2" transform="rotate(-3 110 431)"/>
+              <rect x="44" y="404" width="140" height="22" rx="2" transform="rotate(2 114 415)"/>
+              <rect x="38" y="388" width="140" height="22" rx="2" transform="rotate(-2 108 399)"/>
+              <rect x="44" y="372" width="140" height="22" rx="2" transform="rotate(3 114 383)"/>
+              <rect x="40" y="356" width="140" height="22" rx="2"/>
+            </g>
+            <g stroke="#C9CDD4" stroke-width="2"><line x1="52" y1="364" x2="120" y2="364"/><line x1="52" y1="371" x2="160" y2="371"/></g>
+            <text x="110" y="344" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="13" fill="#5E6570">Letter 1 of 40</text>
+            <rect class="halo" x="26" y="322" width="170" height="136" rx="12"/>
+            <g class="tick"><circle cx="190" cy="326" r="14" fill="#2F7D4F"/><path d="M183 326 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/></g>
+          </g>
+
+          <rect x="300" y="398" width="170" height="40" rx="6" fill="#fff" stroke="#C9CDD4" stroke-width="1.5"/>
+          <g fill="#E6E8EC"><rect x="310" y="406" width="150" height="7" rx="2"/><rect x="310" y="418" width="150" height="7" rx="2"/></g>
+
+          <g class="hit decoy" tabindex="0" role="button" data-k="calc" aria-label="Calculator">
+            <rect x="500" y="398" width="72" height="90" rx="8" fill="#5E6570"/>
+            <rect x="509" y="407" width="54" height="18" rx="2" fill="#DCE1F2"/>
+            <g fill="#E6E8EC"><rect x="509" y="433" width="13" height="10" rx="2"/><rect x="529" y="433" width="13" height="10" rx="2"/><rect x="549" y="433" width="13" height="10" rx="2"/><rect x="509" y="450" width="13" height="10" rx="2"/><rect x="529" y="450" width="13" height="10" rx="2"/><rect x="549" y="450" width="13" height="10" rx="2"/><rect x="509" y="467" width="13" height="10" rx="2"/><rect x="529" y="467" width="13" height="10" rx="2"/><rect x="549" y="467" width="13" height="10" rx="2"/></g>
+            <rect class="halo" x="490" y="388" width="92" height="110" rx="12"/>
+          </g>
+
+          <g class="hit" tabindex="0" role="button" data-k="mail" aria-label="Phone with unread emails">
+            <g transform="rotate(8 631 446)">
+              <rect x="600" y="398" width="62" height="96" rx="10" fill="#15171C"/>
+              <rect x="607" y="408" width="48" height="74" rx="4" fill="#EEF1FA"/>
+              <rect x="615" y="430" width="32" height="22" rx="2" fill="#fff" stroke="#2C3E91" stroke-width="2"/>
+              <path d="M615 431 l16 12 l16 -12" fill="none" stroke="#2C3E91" stroke-width="2"/>
+            </g>
+            <circle cx="662" cy="406" r="15" fill="#C0392B"/><text x="662" y="411" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="13" font-weight="700" fill="#fff">47</text>
+            <rect class="halo" x="588" y="386" width="96" height="122" rx="14"/>
+            <g class="tick"><circle cx="684" cy="390" r="14" fill="#2F7D4F"/><path d="M677 390 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/></g>
+          </g>
+
+          <g class="hit decoy" tabindex="0" role="button" data-k="coffee" aria-label="Cup of coffee">
+            <path d="M700 410 h52 v50 a20 20 0 0 1 -20 20 h-12 a20 20 0 0 1 -20 -20 z" fill="#fff" stroke="#15171C" stroke-width="3"/>
+            <path d="M752 422 h8 a12 12 0 0 1 0 24 h-8" fill="none" stroke="#15171C" stroke-width="3"/>
+            <path d="M716 396 q-6 -10 0 -20 M734 396 q-6 -10 0 -20" stroke="#C9CDD4" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect class="halo" x="690" y="366" width="90" height="124" rx="12"/>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <p class="score"><b class="count">0</b><span>of 5 found</span></p>
+        <div class="bar"><i></i></div>
+        <p class="msg" data-m="calc" hidden>Not this one. The calculations moved into the workflow long ago, but the calculator stays as a souvenir.</p>
+        <p class="msg" data-m="coffee" hidden>The coffee stays manual. Some things shouldn't be automated.</p>
+        <p class="msg done" data-m="done" hidden>All 5 found. That's the month-end I automated: 350+ hours a month back to the team.</p>
+        <ul class="log">
+          <li data-l="papers" hidden><b>40 risk letters written by hand</b><span>Now AI drafts them and an analyst reviews.</span> <a href="#projects" data-open-link="d-ilg">See the project</a></li>
+          <li data-l="sheets" hidden><b>Dozens of spreadsheets cross-checked one by one</b><span>Now a workflow reads every file and checks the rules.</span> <a href="#projects" data-open-link="d-ilg">See the project</a></li>
+          <li data-l="note" hidden><b>"Check entity 27 again"</b><span>Now 4 checks run for all 40 entities at once.</span> <a href="#projects" data-open-link="d-pbi">See the project</a></li>
+          <li data-l="mail" hidden><b>47 chaser emails, one at a time</b><span>Now drafted per owner, with follow-ups detected automatically.</span> <a href="#projects" data-open-link="d-sap">See the project</a></li>
+          <li data-l="clock" hidden><b>23:40 on deadline day</b><span>Now the team gets 350+ hours a month back.</span></li>
+        </ul>
+        <button type="button" class="reset" hidden>Play again</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -339,9 +623,10 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Let's talk</h2>
     <div>
-      <p>I'm looking for roles in financial analysis where I can apply process improvement and automation, based in Madrid. I'm happy to run any of these flows live in an interview.</p>
+      <p>I'm looking for roles in financial analysis where I can apply process improvement and automation. I'm happy to run any of these flows live in an interview.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:alarconvalles.andrea@gmail.com">Email me</a>
+        <a class="btn ghost" href="Andrea_Alarcon_CV_EN.pdf" data-href-es="Andrea_Alarcon_CV_ES.pdf" target="_blank" rel="noopener">Download CV</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/andreaalarconvalles/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/andreaalarconvalles" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -351,85 +636,210 @@
 </div>
 
 <script>
-(() => {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- project diagrams: a document travels node to node ---------- */
-  const flows = document.querySelectorAll(".flow");
-  async function animateFlow(flow) {
-    const nodes = [...flow.querySelectorAll(".node")];
-    const wires = [...flow.querySelectorAll(".wire")];
-    const vertical = getComputedStyle(flow).flexDirection === "column";
-    while (flow.dataset.visible === "1") {
-      for (let i = 0; i < nodes.length; i++) {
-        if (flow.dataset.visible !== "1") break;
-        nodes[i].classList.add("lit");
-        await wait(nodes[i].classList.contains("person") ? 1100 : 650);
-        nodes[i].classList.remove("lit");
-        const w = wires[i];
-        if (w) {
-          const doc = w.querySelector(".doc");
-          const len = vertical ? w.offsetHeight : w.offsetWidth;
-          const from = vertical ? "translateY(0)" : "translateX(0)";
-          const to = vertical ? `translateY(${len - 14}px)` : `translateX(${len - 11}px)`;
-          await doc.animate([{ transform: from, opacity: 1 }, { transform: to, opacity: 1 }],
-                            { duration: 420, easing: "ease-in-out" }).finished;
-        }
-      }
-      await wait(900);
-    }
-  }
-  if (!reduce && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      const f = e.target;
-      if (e.isIntersecting && f.dataset.visible !== "1") { f.dataset.visible = "1"; animateFlow(f); }
-      else if (!e.isIntersecting) { f.dataset.visible = "0"; }
-    }), { threshold: 0.4 });
-    flows.forEach(f => io.observe(f));
-  }
+/* ---------- flip ID card ---------- */
+(() => {
+  const card = document.querySelector(".idcard"), faces = card.querySelectorAll(".face");
+  const flip = () => { const on = card.classList.toggle("flipped");
+    faces[0].inert = on; faces[1].inert = !on; };
+  faces[1].inert = true;
+  card.querySelector(".flip").addEventListener("click", e => { if (!e.target.closest("a")) flip(); });
 })();
 
-/* ---------- hero: count up to 350+ when it comes into view ---------- */
+/* ---------- filters ---------- */
 (() => {
-  const el = document.querySelector(".stat .num"); if (!el) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const btns = [...document.querySelectorAll(".filters button")], cards = [...document.querySelectorAll(".card")];
+  btns.forEach(b => b.querySelector(".n").textContent = b.dataset.f === "all" ? cards.length : cards.filter(c => c.dataset.cat === b.dataset.f).length);
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    cards.forEach(c => c.hidden = !(b.dataset.f === "all" || c.dataset.cat === b.dataset.f));
+  }));
+})();
+
+/* ---------- dialogs + clickable flows ---------- */
+(() => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function select(flow, i) {
+    const nodes = [...flow.querySelectorAll(".node")], cap = flow.nextElementSibling;
+    nodes.forEach((n, j) => { n.classList.toggle("lit", j === i); n.setAttribute("aria-pressed", String(j === i)); });
+    cap.querySelector(".k").textContent = i + 1;
+    [...cap.querySelectorAll("p")].forEach((p, j) => p.hidden = j !== i);
+  }
+  async function autoplay(flow) {
+    const n = flow.querySelectorAll(".node").length;
+    let i = 0;
+    while (flow.dataset.auto === "1") { select(flow, i); await wait(2600); i = (i + 1) % n; }
+  }
+  document.querySelectorAll(".flow").forEach(flow => {
+    flow.querySelectorAll(".node").forEach((node, i) => node.addEventListener("click", () => { flow.dataset.auto = "0"; select(flow, i); }));
+    select(flow, 0);
+  });
+  function open(id) {
+    const d = document.getElementById(id); if (!d) return;
+    d.showModal();
+    const flow = d.querySelector(".flow");
+    if (flow && !reduce) { flow.dataset.auto = "1"; autoplay(flow); }
+  }
+  document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => open(b.dataset.open)));
+  document.querySelectorAll("[data-open-link]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(a.dataset.openLink); }));
+  document.querySelectorAll("dialog.detail").forEach(d => {
+    d.querySelector(".close").addEventListener("click", () => d.close());
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });   // click on the backdrop
+    d.addEventListener("close", () => { const f = d.querySelector(".flow"); if (f) f.dataset.auto = "0"; d.querySelector("video")?.pause(); });
+  });
+})();
+
+/* ---------- desk game ---------- */
+(() => {
+  const goal = ["papers", "sheets", "note", "mail", "clock"], found = new Set();
+  const count = document.querySelector(".score .count"), bar = document.querySelector(".bar i"), reset = document.querySelector(".reset");
+  const msgs = [...document.querySelectorAll(".msg")];
+  const show = k => msgs.forEach(m => m.hidden = m.dataset.m !== k);
+  function hit(g) {
+    const k = g.dataset.k;
+    if (g.classList.contains("decoy")) { show(k); return; }
+    if (found.has(k)) return;
+    found.add(k); g.classList.add("found");
+    document.querySelector(`.log li[data-l="${k}"]`).hidden = false;
+    count.textContent = found.size; bar.style.width = (found.size / goal.length * 100) + "%";
+    show(found.size === goal.length ? "done" : null);
+    if (found.size === goal.length) reset.hidden = false;
+  }
+  document.querySelectorAll(".hit").forEach(g => {
+    g.addEventListener("click", () => hit(g));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hit(g); } });
+  });
+  reset.addEventListener("click", () => {
+    found.clear(); document.querySelectorAll(".hit.found").forEach(g => g.classList.remove("found"));
+    document.querySelectorAll(".log li").forEach(l => l.hidden = true);
+    count.textContent = 0; bar.style.width = 0; show(null); reset.hidden = true;
+  });
+})();
+
+/* ---------- hero: count up to 350+ ---------- */
+(() => {
+  const el = document.querySelector(".stat .num"); if (!el || reduce || !("IntersectionObserver" in window)) return;
   const END = 350, DUR = 1800;
-  const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-  ready.then(() => {
-  el.style.minWidth = el.getBoundingClientRect().width + "px";   // keep the layout still while the digits change
-  el.textContent = "0+";
-  const run = () => {
-    const t0 = performance.now();
-    const step = now => {
-      const k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 4);
-      el.textContent = Math.round(END * e) + "+";
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(run, 250); } }, { threshold: .6 });
-  io.observe(el);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    el.style.minWidth = el.getBoundingClientRect().width + "px";
+    el.textContent = "0+";
+    const run = () => { const t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(END * e) + "+"; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); };
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(run, 250); } }, { threshold: .6 });
+    io.observe(el);
   });
 })();
 
 /* ---------- language: EN / ES ---------- */
 (() => {
-  const ES = {"hours a month of manual work removed by automations at Mercedes‑Benz Financial Services.": "horas al mes de trabajo manual eliminadas con automatizaciones en Mercedes‑Benz Financial Services.", "Projects": "Proyectos", "Contact": "Contacto", "I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.": "Convierto tareas manuales y repetitivas en flujos que funcionan solos. Cuando algo no cuadra, la IA propone una solución y una persona la revisa y la aprueba cuando hace falta.", "See the projects": "Ver los proyectos", "Get in touch": "Contactar", "350+ hours a month": "Más de 350 horas al mes", "of manual work removed by automations at Mercedes-Benz Financial Services.": "de trabajo manual eliminadas con automatizaciones en Mercedes-Benz Financial Services.", "Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.": "Sí, básicamente automaticé mi propio trabajo a jornada completa como analista financiera, y ahora automatizar es mi trabajo.", "Is there a process your team does every month, always in the same way?": "¿Hay algún proceso que tu equipo haga cada mes, siempre de la misma forma?", "Then it can probably run by itself. I find those processes and look for the best way to improve or automate them. People always make the final decision when needed.": "Entonces probablemente pueda funcionar solo. Encuentro esos procesos y busco la mejor forma de mejorarlos o automatizarlos. Las personas siempre toman la decisión final cuando hace falta.", "Tell me about your processes": "Cuéntame tus procesos", "A process can be automated if:": "Un proceso se puede automatizar si:", "The steps are mostly the same every day, week or month": "Los pasos son casi siempre los mismos cada día, semana o mes", "People download files from a system and then work on them in Excel": "Se descargan archivos de un sistema y luego se trabajan en Excel", "Someone cross-checks, filters or adjusts figures between files, always following the same logic": "Alguien cruza, filtra o ajusta cifras entre archivos, siempre con la misma lógica", "What your team gets:": "Qué gana tu equipo:", "Hours back every month, when time matters most": "Horas recuperadas cada mes, justo cuando más importa el tiempo", "Every decision made by the flow or by AI is recorded and can be reverted": "Cada decisión del flujo o de la IA queda registrada y se puede revertir", "Exceptions are reviewed by a person when needed": "Las excepciones las revisa una persona cuando hace falta", "Fewer human errors": "Menos errores humanos", "Built for real month-end work. Each project has a short video of the before and after, from complex projects that involve several systems and analysis to simple day-to-day tasks.": "Hechos para el trabajo real de cierre de mes. Cada proyecto tiene un vídeo corto del antes y el después, desde proyectos complejos con varios sistemas y análisis hasta tareas sencillas del día a día.", "Interest and liquidity risk letters": "Cartas de riesgo de tipo de interés y liquidez", "In production": "En producción", "160 hours": "160 horas", "saved every month": "ahorradas cada mes", "Every month the team prepares a risk letter for each of the 40 companies in the group. Analysts opened dozens of spreadsheets, cross-checked numbers between files and wrote each letter with the results: 8 people, 2 weeks a month, working towards a deadline.": "Cada mes el equipo prepara una carta de riesgo para cada una de las 40 empresas del grupo. Los analistas abrían decenas de hojas de cálculo, cruzaban cifras entre archivos y redactaban cada carta con los resultados: 8 personas, 2 semanas al mes, con una fecha límite.", "Read every file": "Lee todos los archivos", "Check the analysts' rules": "Aplica las reglas de los analistas", "Look into what's off, propose a fix": "Investiga lo que no cuadra y propone una solución", "Write the letter": "Redacta la carta", "Attach it to the email": "La adjunta al email", "Analyst": "Analista", "Review and click Send": "Revisa y pulsa Enviar", "a person decides": "decide una persona", "AI drafts, a person reviews": "la IA redacta, una persona revisa", "The workflow reads the numbers from every Excel file involved, for every company.": "El flujo lee las cifras de todos los Excel implicados, para cada empresa.", "It checks them against the same rules the analysts work with.": "Las comprueba con las mismas reglas que usan los analistas.", "If anything is off, AI looks into the related files and emails for more information and sends a proposed solution to the analyst.": "Si algo no cuadra, la IA busca más información en los archivos y emails relacionados y envía una propuesta de solución al analista.", "AI writes the letter, which is converted to PDF and attached to the final email for the stakeholders.": "La IA redacta la carta, que se convierte a PDF y se adjunta al email final para los destinatarios.", "A person reviews that everything is correct and clicks Send.": "Una persona revisa que todo esté correcto y pulsa Enviar.", "Month-end controls dashboard": "Dashboard de controles de cierre de mes", "40 hours": "40 horas", "saved every month, 1 hour per entity": "ahorradas cada mes, 1 hora por entidad", "Four validation checks had to be run by hand for 40 entities every month, under deadline pressure.": "Cada mes había que hacer a mano cuatro controles de validación para 40 entidades, con la presión de la fecha límite.", "Folders": "Carpetas", "Monthly reports, 40 entities": "Informes mensuales, 40 entidades", "Combine and tag by entity": "Une y etiqueta por entidad", "Run 4 checks": "Ejecuta 4 controles", "Dashboard": "Dashboard", "Review exceptions by entity": "Revisión de excepciones por entidad", "Reports from every entity are combined automatically on one dashboard.": "Los informes de todas las entidades se unen automáticamente en un solo dashboard.", "The four checks run for every entity at once. If something is off, the dashboard shows it.": "Los cuatro controles se ejecutan a la vez para todas las entidades. Si algo no cuadra, el dashboard lo muestra.", "A filter for every entity lets you review the exceptions one by one.": "Un filtro por entidad permite revisar las excepciones una a una.", "SAP invoice processing and approvals": "Gestión y aprobación de facturas en SAP", "16 hours": "16 horas", "Every week, open invoices had to be exported from SAP, sorted by hand, compared with last week's list and chased with individual emails to each person responsible.": "Cada semana había que exportar de SAP las facturas pendientes, clasificarlas a mano, compararlas con la lista de la semana anterior y reclamarlas con emails individuales a cada responsable.", "Export weekly invoice report": "Exporta el informe semanal de facturas", "Business rules": "Reglas de negocio", "Sort into 6 categories": "Clasifica en 6 categorías", "Compare with last run": "Compara con la ejecución anterior", "Email drafts per owner": "Borradores de email por responsable", "Track follow-ups": "Seguimiento de reclamaciones", "A desktop flow opens SAP, runs the report and downloads the weekly export.": "Un flujo de escritorio abre SAP, ejecuta el informe y descarga la exportación semanal.", "Filters are applied to the downloaded Excel file, following the team's business rules.": "Se aplican filtros al Excel descargado, siguiendo las reglas de negocio del equipo.", "If an invoice was already sent, the flow detects it and sends a follow-up instead of a new email.": "Si una factura ya se había enviado, el flujo lo detecta y manda un recordatorio en lugar de un email nuevo.", "Status tracking shows which invoices are pending, chased or confirmed.": "El seguimiento muestra qué facturas están pendientes, reclamadas o confirmadas.", "Let's talk": "Hablemos", "I'm looking for roles in financial analysis where I can apply process improvement and automation, based in Madrid. I'm happy to run any of these flows live in an interview.": "Busco puestos de análisis financiero en Madrid donde pueda aplicar mejora de procesos y automatización. Puedo enseñar cualquiera de estos flujos en directo en una entrevista.", "Email me": "Escríbeme", "Demos use fictional data.": "Las demos usan datos ficticios.", "Automate your tasks and win back crucial time at month‑end.": "Automatiza tus tareas y recupera tiempo clave en el cierre de mes.", "40 letters a month.": "40 cartas al mes.", "8 people, 2 weeks, by hand.": "8 personas, 2 semanas, a mano.", "Now a workflow reads every file": "Ahora un flujo lee cada archivo", "and checks the rules.": "y aplica las reglas.", "AI drafts the letter.": "La IA redacta la carta.", "A person reviews and sends it.": "Una persona la revisa y la envía.", "Around 160 hours a month": "Unas 160 horas al mes", ", back to the team.": ", libres para el equipo.", "Scroll": "Desliza", "Sent": "Enviado", "Rules": "Reglas", "AI": "IA", "Reads every": "Lee cada", "file": "archivo", "Checks the": "Aplica las", "rules": "reglas", "Drafts the": "Redacta la", "letter": "carta", "Reviews and": "Revisa y", "sends": "envía"};
-  const ATTR = {"Main": "Principal", "Language": "Idioma", "Tools": "Herramientas", "Monthly risk letters: the problem and the solution, in 1 minute": "Cartas de riesgo mensuales: el problema y la solución, en minuto y medio", "Flow: risk letters": "Flujo: cartas de riesgo", "Month-end checks: the problem and the solution, in 1 minute": "Controles de cierre de mes: el problema y la solución, en 1 minuto", "Flow: controls dashboard": "Flujo: dashboard de controles", "Invoice follow-up: the problem and the solution, in 1 minute": "Seguimiento de facturas: el problema y la solución, en 1 minuto", "Flow: SAP invoices": "Flujo: facturas SAP", "A computer screen fills with spreadsheet after spreadsheet while the clock runs from morning into the night.": "Antes: personas enterradas en hojas de cálculo. Ahora: el trabajo pasa por un flujo automático y sale solo."};
-  const ES_VIDEOS = true;    /* set to true once the Spanish videos (ilg_es.mp4 …) are uploaded */
+  const ES = {
+  "Projects": "Proyectos", "Month-end desk": "Mesa de cierre", "Contact": "Contacto",
+  "Automate your tasks and win back crucial time at month‑end.": "Automatiza tus tareas y recupera tiempo clave en el cierre de mes.",
+  "hours a month of manual work removed by automations at Mercedes‑Benz Financial Services.": "horas al mes de trabajo manual eliminadas con automatizaciones en Mercedes‑Benz Financial Services.",
+  "Yes, I basically automated my own full-time job as a financial analyst, and now automating is my job.": "Sí, básicamente automaticé mi propio trabajo a jornada completa como analista financiera, y ahora automatizar es mi trabajo.",
+  "Finance automation": "Automatización financiera", "Senior Financial Analyst & Hub Coordinator, Mercedes‑Benz Financial Services": "Analista Financiera Sénior y Coordinadora del Hub, Mercedes‑Benz Financial Services",
+  "Focus": "Foco", "Automation, ALM, month-end": "Automatización, ALM, cierre de mes", "Tools": "Herramientas", "Based in": "Ubicación", "Madrid, open to relocation": "Madrid, abierta a reubicarme",
+  "Open to new roles": "Abierta a nuevas oportunidades", "Flip ↻": "Girar ↻", "Education": "Formación",
+  "Master's in Business Analytics & AI": "Máster en Analítica de Negocio e IA", "IE Business School, 2026, top 10%": "IE Business School, 2026, 10 % mejor de la promoción",
+  "Bachelor of Business Management, Finance": "Grado en Administración de Empresas, Finanzas", "Carlos III University, 2020": "Universidad Carlos III, 2020",
+  "Languages": "Idiomas", "Spanish": "Español", "native": "nativo", "English": "Inglés", "fluent": "fluido", "Italian": "Italiano", "conversational": "conversacional",
+  "Get in touch": "Contactar", "Download CV": "Descargar CV",
+  "I turn repetitive manual tasks into workflows that run on their own. When something doesn't match, AI steps in to suggest a solution, and a person reviews and approves it when needed.": "Convierto tareas manuales y repetitivas en flujos que funcionan solos. Cuando algo no cuadra, la IA propone una solución y una persona la revisa y la aprueba cuando hace falta.",
+  "See the projects": "Ver los proyectos",
+  "Is there a process your team does every month, always in the same way?": "¿Hay algún proceso que tu equipo haga cada mes, siempre de la misma forma?",
+  "Then it can probably run by itself. I find those processes and look for the best way to improve or automate them. People always make the final decision when needed.": "Entonces probablemente pueda funcionar solo. Encuentro esos procesos y busco la mejor forma de mejorarlos o automatizarlos. Las personas siempre toman la decisión final cuando hace falta.",
+  "Tell me about your processes": "Cuéntame tus procesos", "A process can be automated if:": "Un proceso se puede automatizar si:",
+  "The steps are mostly the same every day, week or month": "Los pasos son casi siempre los mismos cada día, semana o mes",
+  "People download files from a system and then work on them in Excel": "Se descargan archivos de un sistema y luego se trabajan en Excel",
+  "Someone cross-checks, filters or adjusts figures between files, always following the same logic": "Alguien cruza, filtra o ajusta cifras entre archivos, siempre con la misma lógica",
+  "What your team gets:": "Qué gana tu equipo:", "Hours back every month, when time matters most": "Horas recuperadas cada mes, justo cuando más importa el tiempo",
+  "Every decision made by the flow or by AI is recorded and can be reverted": "Cada decisión del flujo o de la IA queda registrada y se puede revertir",
+  "Exceptions are reviewed by a person when needed": "Las excepciones las revisa una persona cuando hace falta", "Fewer human errors": "Menos errores humanos",
+  "Built for real month-end work. Open a project to watch the one-minute before and after, and click through each step of the flow.": "Hechos para el trabajo real de cierre de mes. Abre un proyecto para ver en un minuto el antes y el después, y recorre cada paso del flujo.",
+  "All": "Todos", "Automation & AI": "Automatización e IA", "Reporting & BI": "Reporting y BI", "Data & ML": "Datos y ML",
+  "In production": "En producción", "Lab": "Laboratorio", "Open the project": "Abrir el proyecto", "See it on GitHub": "Verlo en GitHub",
+  "Interest and liquidity risk letters": "Cartas de riesgo de tipo de interés y liquidez",
+  "40 risk letters a month, once written by 8 people over 2 weeks. Now a workflow checks every file, AI drafts each letter and an analyst reviews and sends it.": "40 cartas de riesgo al mes, que antes escribían 8 personas en 2 semanas. Ahora un flujo revisa cada archivo, la IA redacta cada carta y una analista la revisa y la envía.",
+  "160 hours": "160 horas", "saved every month": "ahorradas cada mes",
+  "Month-end controls dashboard": "Dashboard de controles de cierre de mes",
+  "Four validation checks for 40 entities, run at once instead of by hand.": "Cuatro controles de validación para 40 entidades, a la vez en lugar de a mano.",
+  "40 hours": "40 horas", "saved every month, 1 hour per entity": "ahorradas cada mes, 1 hora por entidad",
+  "SAP invoice processing and approvals": "Gestión y aprobación de facturas en SAP",
+  "Weekly SAP export sorted by business rules, with chaser emails drafted per owner.": "Exportación semanal de SAP clasificada por reglas de negocio, con emails de reclamación redactados por responsable.",
+  "16 hours": "16 horas",
+  "Month-end controls on a lakehouse": "Controles de cierre en un lakehouse",
+  "The same month-end checks rebuilt in Databricks and Microsoft Fabric notebooks, with Delta tables and Spark SQL, on fictional data.": "Los mismos controles de cierre, reconstruidos en notebooks de Databricks y Microsoft Fabric con tablas Delta y Spark SQL, sobre datos ficticios.",
+  "notebooks: Databricks and Fabric": "notebooks: Databricks y Fabric",
+  "IE × KPMG capstone": "Proyecto final IE × KPMG", "Pricing model with machine learning": "Modelo de precios con machine learning",
+  "Team capstone with KPMG for the Master's in Business Analytics & AI. My part: the XGBoost pricing model.": "Proyecto final en equipo con KPMG para el Máster en Analítica de Negocio e IA. Mi parte: el modelo de precios con XGBoost.",
+  "Every month the team prepares a risk letter for each of the 40 companies in the group. Analysts opened dozens of spreadsheets, cross-checked numbers between files and wrote each letter with the results: 8 people, 2 weeks a month, working towards a deadline.": "Cada mes el equipo prepara una carta de riesgo para cada una de las 40 empresas del grupo. Los analistas abrían decenas de hojas de cálculo, cruzaban cifras entre archivos y redactaban cada carta con los resultados: 8 personas, 2 semanas al mes, con una fecha límite.",
+  "Click any step to see what happens there.": "Haz clic en cualquier paso para ver qué ocurre ahí.",
+  "Read every file": "Lee todos los archivos", "Check the analysts' rules": "Aplica las reglas de los analistas", "Look into what's off, propose a fix": "Investiga lo que no cuadra y propone una solución",
+  "Write the letter": "Redacta la carta", "Attach it to the email": "La adjunta al email", "Analyst": "Analista", "Review and click Send": "Revisa y pulsa Enviar",
+  "The workflow reads the numbers from every Excel file involved, for each of the 40 companies.": "El flujo lee las cifras de todos los Excel implicados, para cada una de las 40 empresas.",
+  "Office Scripts check each figure against the same tolerance rules the analysts work with.": "Office Scripts comprueba cada cifra con las mismas reglas de tolerancia que usan los analistas.",
+  "If anything is off, AI looks into the related files and emails and sends the analyst a proposed fix.": "Si algo no cuadra, la IA busca en los archivos y emails relacionados y envía a la analista una propuesta de solución.",
+  "AI writes the letter with the results and the commentary on what changed.": "La IA redacta la carta con los resultados y el comentario de lo que ha cambiado.",
+  "The letter is converted to PDF and attached to the email for the stakeholders.": "La carta se convierte a PDF y se adjunta al email para los destinatarios.",
+  "A person checks that everything is correct and clicks Send. Nothing leaves without a review.": "Una persona comprueba que todo esté correcto y pulsa Enviar. Nada sale sin revisión.",
+  "a person decides": "decide una persona", "AI drafts, a person reviews": "la IA redacta, una persona revisa",
+  "Four validation checks had to be run by hand for 40 entities every month, under deadline pressure.": "Cada mes había que hacer a mano cuatro controles de validación para 40 entidades, con la presión de la fecha límite.",
+  "Folders": "Carpetas", "Monthly reports, 40 entities": "Informes mensuales, 40 entidades", "Combine and tag by entity": "Une y etiqueta por entidad", "Run 4 checks": "Ejecuta 4 controles",
+  "Review exceptions by entity": "Revisión de excepciones por entidad",
+  "Each entity's monthly report lands in a folder: 40 reports every month.": "El informe mensual de cada entidad llega a una carpeta: 40 informes cada mes.",
+  "Power Query combines them into one table and tags every row with its entity.": "Power Query los une en una sola tabla y etiqueta cada fila con su entidad.",
+  "The four validation checks run for every entity at once. If something is off, the dashboard shows it.": "Los cuatro controles se ejecutan a la vez para todas las entidades. Si algo no cuadra, el dashboard lo muestra.",
+  "A filter for every entity lets a person review the exceptions one by one.": "Un filtro por entidad permite a una persona revisar las excepciones una a una.",
+  "Every week, open invoices had to be exported from SAP, sorted by hand, compared with last week's list and chased with individual emails to each person responsible.": "Cada semana había que exportar de SAP las facturas pendientes, clasificarlas a mano, compararlas con la lista de la semana anterior y reclamarlas con emails individuales a cada responsable.",
+  "Export weekly invoice report": "Exporta el informe semanal de facturas", "Business rules": "Reglas de negocio", "Sort into 6 categories": "Clasifica en 6 categorías",
+  "Compare with last run": "Compara con la ejecución anterior", "Email drafts per owner": "Borradores de email por responsable", "Track follow-ups": "Seguimiento de reclamaciones",
+  "A desktop flow opens SAP, runs the report and downloads the weekly export.": "Un flujo de escritorio abre SAP, ejecuta el informe y descarga la exportación semanal.",
+  "Filters are applied to the downloaded Excel file, following the team's business rules.": "Se aplican filtros al Excel descargado, siguiendo las reglas de negocio del equipo.",
+  "If an invoice was already sent, the flow detects it and sends a follow-up instead of a new email.": "Si una factura ya se había enviado, el flujo lo detecta y manda un recordatorio en lugar de un email nuevo.",
+  "Outlook drafts one email per person responsible, with their invoices listed.": "Outlook prepara un borrador de email por responsable, con sus facturas.",
+  "Status tracking shows which invoices are pending, chased or confirmed.": "El seguimiento muestra qué facturas están pendientes, reclamadas o confirmadas.",
+  "A month-end desk, before automation": "Una mesa de cierre de mes, antes de automatizar",
+  "Five things on this desk now run on their own. Can you find them?": "Cinco cosas de esta mesa ahora funcionan solas. ¿Las encuentras?",
+  "of 5 found": "de 5 encontradas",
+  "Not this one. The calculations moved into the workflow long ago, but the calculator stays as a souvenir.": "Esta no. Los cálculos pasaron al flujo hace tiempo, pero la calculadora se queda de recuerdo.",
+  "The coffee stays manual. Some things shouldn't be automated.": "El café sigue siendo manual. Hay cosas que no se deben automatizar.",
+  "All 5 found. That's the month-end I automated: 350+ hours a month back to the team.": "Las 5 encontradas. Ese es el cierre de mes que automaticé: más de 350 horas al mes de vuelta para el equipo.",
+  "40 risk letters written by hand": "40 cartas de riesgo escritas a mano", "Now AI drafts them and an analyst reviews.": "Ahora las redacta la IA y una analista las revisa.",
+  "See the project": "Ver el proyecto",
+  "Dozens of spreadsheets cross-checked one by one": "Decenas de hojas de cálculo cruzadas una a una", "Now a workflow reads every file and checks the rules.": "Ahora un flujo lee cada archivo y aplica las reglas.",
+  "\"Check entity 27 again\"": "\"Revisar otra vez la entidad 27\"", "Now 4 checks run for all 40 entities at once.": "Ahora 4 controles se ejecutan a la vez para las 40 entidades.",
+  "47 chaser emails, one at a time": "47 emails de reclamación, uno a uno", "Now drafted per owner, with follow-ups detected automatically.": "Ahora se redactan por responsable y los recordatorios se detectan solos.",
+  "23:40 on deadline day": "23:40 el día de la fecha límite", "Now the team gets 350+ hours a month back.": "Ahora el equipo recupera más de 350 horas al mes.",
+  "Play again": "Jugar otra vez", "Let's talk": "Hablemos",
+  "I'm looking for roles in financial analysis where I can apply process improvement and automation. I'm happy to run any of these flows live in an interview.": "Busco puestos de análisis financiero donde pueda aplicar mejora de procesos y automatización. Puedo enseñar cualquiera de estos flujos en directo en una entrevista.",
+  "Email me": "Escríbeme", "Demos use fictional data.": "Las demos usan datos ficticios."
+  };
+  const ATTR = {"Main": "Principal", "Language": "Idioma", "Tools": "Herramientas", "Close": "Cerrar", "Filter projects": "Filtrar proyectos",
+    "Flip the card to see education, languages and contact": "Gira la tarjeta para ver formación, idiomas y contacto", "Flip the card back": "Volver a girar la tarjeta",
+    "Monthly risk letters: the problem and the solution, in 1 minute": "Cartas de riesgo mensuales: el problema y la solución, en 1 minuto",
+    "Flow: risk letters": "Flujo: cartas de riesgo", "Month-end checks: the problem and the solution, in 1 minute": "Controles de cierre de mes: el problema y la solución, en 1 minuto",
+    "Flow: controls dashboard": "Flujo: dashboard de controles", "Invoice follow-up: the problem and the solution, in 1 minute": "Seguimiento de facturas: el problema y la solución, en 1 minuto",
+    "Flow: SAP invoices": "Flujo: facturas SAP", "Illustration of a month-end desk with hidden items": "Ilustración de una mesa de cierre de mes con objetos escondidos",
+    "Wall clock": "Reloj de pared", "Computer screen full of spreadsheets": "Pantalla llena de hojas de cálculo", "Sticky note": "Nota adhesiva",
+    "Stack of printed letters": "Pila de cartas impresas", "Phone with unread emails": "Móvil con emails sin leer", "Calculator": "Calculadora", "Cup of coffee": "Taza de café"};
+  const SVGT = {"Letter 1 of 40": "Carta 1 de 40", "+37 files": "+37 archivos", "Entity": "Entidad", "Gap": "Gap", "check": "revisar", "entity 27": "entidad 27", "again!!": "otra vez!!"};
+  const ES_VIDEOS = true;
   const META = { en: { title: document.title }, es: { title: "Andrea Alarcón – Automatización financiera" } };
   const texts = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n =>
     n.parentElement.closest("script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-  for (let n; (n = walk.nextNode());) { const k = n.nodeValue.trim(); if (ES[k]) texts.push([n, n.nodeValue, n.nodeValue.replace(k, ES[k])]); }
+  for (let n; (n = walk.nextNode());) { const k = n.nodeValue.trim(), t = ES[k] || (n.parentElement.closest("svg") && SVGT[k]); if (t) texts.push([n, n.nodeValue, n.nodeValue.replace(k, t)]); }
   const attrs = [...document.querySelectorAll("[aria-label]")].filter(e => ATTR[e.getAttribute("aria-label")])
     .map(e => [e, e.getAttribute("aria-label"), ATTR[e.getAttribute("aria-label")]]);
+  const hrefs = [...document.querySelectorAll("[data-href-es]")].map(a => [a, a.getAttribute("href"), a.dataset.hrefEs]);
   const videos = [...document.querySelectorAll("video[data-v]")];
   function set(lang) {
     const es = lang === "es";
     texts.forEach(([n, en, sp]) => n.nodeValue = es ? sp : en);
     attrs.forEach(([e, en, sp]) => e.setAttribute("aria-label", es ? sp : en));
+    hrefs.forEach(([a, en, sp]) => a.setAttribute("href", es ? sp : en));
     document.documentElement.lang = lang; document.title = META[lang].title;
     if (ES_VIDEOS) videos.forEach(v => {
       const name = v.dataset.v + (es ? "_es" : ""), src = name + ".mp4?v=3";
